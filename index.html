@@ -1513,8 +1513,8 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
       render();
     }
 
-    function checkLivePhaseTransition(race) {
-      if (liveRace.currentIdx < liveRace.starters.length) return;
+        function checkLivePhaseTransition(race) {
+      if (!liveRace || liveRace.currentIdx < liveRace.starters.length) return;
       if (liveRace.twoRun && liveRace.run === 1) {
         const me = liveRace.doneRun1.find(x => x.isPlayer);
         const qualified = liveRace.doneRun1.filter(x => !x.dnf).sort((a, b) => a.r1Time - b.r1Time).slice(0, 30);
@@ -1528,18 +1528,19 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
           });
           const outside = liveRace.doneRun1.filter(x => x.dnf || !qualified.some(q => q.id === x.id)).map(x => ({ ...x, dnf: true, totalTime: null }));
           commitRaceResults(race, [...run2All, ...outside]);
-          liveRace = null;
+          liveRace.raceFinished = true;
         }
       } else if (liveRace.twoRun && liveRace.run === 2) {
         const r2Ids = new Set(liveRace.doneRun2.map(x => x.id));
         const rest = liveRace.doneRun1.filter(x => !r2Ids.has(x.id)).map(x => ({ ...x, dnf: true, totalTime: null }));
         commitRaceResults(race, [...liveRace.doneRun2, ...rest]);
-        liveRace = null;
+        liveRace.raceFinished = true;
       } else {
         commitRaceResults(race, liveRace.doneRun1);
-        liveRace = null;
+        liveRace.raceFinished = true;
       }
     }
+
 
     function simulateRestOfSeason() {
       liveRace = null;
