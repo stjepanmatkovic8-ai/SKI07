@@ -1671,17 +1671,21 @@
         </div>`;
     }
 
-    function renderRaceTab() {
+        function renderRaceTab() {
       if (liveRace) {
         const race = state.calendar.find(r => r.id === liveRace.raceId);
         const curSkier = liveRace.starters[liveRace.currentIdx];
         const isMyTurn = curSkier && curSkier.isPlayer;
         const playerAhead = liveRace.starters.slice(liveRace.currentIdx).some(s => s.isPlayer);
+        const myStarter = liveRace.starters.slice(liveRace.currentIdx).find(s => s.isPlayer);
+        const myStartInfo = myStarter
+          ? `<br><span style="color:#60a5fa;font-weight:800">🎿 Tvoj start: #${liveRace.run === 2 ? myStarter.r2Bib : myStarter.bib}${liveRace.run === 2 ? ` (${myStarter.r1Rank}. iz 1. vožnje)` : ''}</span>`
+          : '';
         const arr = liveRace.run === 1 ? liveRace.doneRun1 : liveRace.doneRun2;
         const leader = arr.filter(x => !x.dnf).sort((a, b) => a.totalTime - b.totalTime)[0];
         const sortedSoFar = [...arr.filter(x => !x.dnf).sort((a, b) => a.totalTime - b.totalTime), ...arr.filter(x => x.dnf)];
         const myLiveIdx = sortedSoFar.findIndex(x => x.isPlayer), myLiveRow = myLiveIdx !== -1 ? sortedSoFar[myLiveIdx] : null;
-        const myLiveBanner = myLiveRow ? `<div class="me-banner">⛷️ Trenutno: <strong>${myLiveRow.dnf ? 'DNF' : `${myLiveIdx + 1}. mjesto`}</strong> • ${myLiveRow.flag} ${myLiveRow.name} • ${myLiveRow.dnf ? 'DNF' : (leader && myLiveRow.totalTime === leader.totalTime ? formatRaceTime(myLiveRow.totalTime) : '+' + (myLiveRow.totalTime - leader.totalTime).toFixed(2))}</div>` : '';
+        const myLiveBanner = myLiveRow ? `<div class="me-banner">⛷️ Trenutno: <strong>${myLiveRow.dnf ? 'DNF' : `${myLiveIdx + 1}. mjesto`}</strong> • ${myLiveRow.flag} ${myLiveRow.name} •${myLiveRow.dnf ? 'DNF' : (leader && myLiveRow.totalTime === leader.totalTime ? formatRaceTime(myLiveRow.totalTime) : '+' + (myLiveRow.totalTime - leader.totalTime).toFixed(2))}</div>` : '';
         let splitHtml = '';
         if (liveRace.lastPlayerSplits && !liveRace.lastPlayerSplits.dnf && leader) {
           const sp = liveRace.lastPlayerSplits.splits, myTotal = liveRace.lastPlayerSplits.time, lTime = liveRace.run === 1 ? leader.r1Time : (leader.r2Time || myTotal);
@@ -1692,6 +1696,19 @@
             <div class="split-item"><span class="sp-label">Cilj</span><strong class="${myTotal <= lTime ? 'split-green' : 'split-red'}">${formatRaceTime(myTotal)}</strong></div>
           </div>`;
         }
+        const { yellowId, redId } = getLeaderIds(race.disc);
+        const bibIcon = id => (id === redId ? '🔴 ' : '') + (id === yellowId ? '🟡 ' : '');
+        const startGapTxt = (liveRace.run === 2 && curSkier && leader) ? (() => {
+          const diff = Number(curSkier.r1Time.toFixed(2)) - Number(leader.r1Time.toFixed(2));
+          return diff <= 0 ? `<div class="muted" style="color:#34d399;font-weight:800;margin-top:4px">🟢 Prednost iz 1. vožnje na startu: ${diff.toFixed(2)} s (vs${leader.name})</div>` : `<div class="muted" style="margin-top:4px">⏱️ Zaostatak iz 1. vožnje: +${diff.toFixed(2)} s (vs${leader.name})</div>`;
+        })() : '';
+
+        let controls = '';
+        if (liveRace.raceFinished) controls = `<button class="btn" onclick="liveRace=null;render();">➡️ Sljedeća utrka</button>`;
+        else if (liveRace.run1Finished) controls = `<button class="btn btn-success" onclick="startRun2()">${race.disc === 'AC' ? '🏁 Pokreni 2. vožnju (Slalom)' : '🏁 Pokreni 2. vožnju (Top 30 obrnuto)'}</button>`;
+        else if (isMyTurn) controls = `<div class="me-banner" style="margin-bottom:8px">🎿 <strong>Ti si na startu!</strong> (${liveRace.run === 2 ? `${curSkier.flag} ${curSkier.name} — ${curSkier.r1Rank}. iz 1. vožnje` : `${curSkier.flag} ${curSkier.name}, #${curSkier.bib}`})${startGapTxt}</div><div class="btn-row-3"><button class="btn btn-danger" style="padding:11px 4px;font-size:13px" onclick="stepLiveSkier('risk')">🔥 Max rizik</button><button class="btn btn-success" style="padding:11px 4px;font-size:13px" onclick="stepLiveSkier('safe')">🛡️ Sigurno</button><button class="btn" style="padding:11px 4px;font-size:13px" onclick="stepLiveSkier('normal')">⚖️ Normalno</button></div>`;
+        else if (curSkier) controls = `<div class="workload-
+
         const { yellowId, redId } = getLeaderIds(race.disc);
         const bibIcon = id => (id === redId ? '🔴 ' : '') + (id === yellowId ? '🟡 ' : '');
         const startGapTxt = (liveRace.run === 2 && curSkier && leader) ? (() => {
