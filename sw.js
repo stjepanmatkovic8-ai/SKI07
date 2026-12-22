@@ -1,4 +1,4 @@
-const CACHE = 'sk-07-v15';
+const CACHE = 'sk-07-v16';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.png'];
 
 self.addEventListener('install', e => {
