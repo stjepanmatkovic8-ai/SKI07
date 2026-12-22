@@ -1099,7 +1099,9 @@
                   state.player.firstWinInfo = `${race.venue} (${disc}, ${state.seasonYear + 1}.)`;
                   addDiaryEntry(`🏆 Prva pobjeda u Svjetskom kupu (${race.venue} — ${disc})!`);
                 }
-          }
+              } else if (res.rank === 2) state.player.podiums.p2 += 1;
+              else state.player.podiums.p3 += 1;
+            }
         } else {
           const riv = state.rivals.find(r => r.id === res.id);
           if (!riv) return;
