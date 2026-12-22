@@ -1479,11 +1479,23 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
       const res = simOneSkierRun(s, race.disc, liveRace.run, s.isPlayer ? tactic : 'normal');
       const targetArr = liveRace.run === 1 ? liveRace.doneRun1 : liveRace.doneRun2;
 
-      if (liveRace.run === 1) {
+            if (liveRace.run === 1) {
         targetArr.push({ ...s, dnf: res.dnf, r1Time: res.time, totalTime: res.time, splits: res.splits });
       } else {
         targetArr.push({ ...s, dnf: res.dnf, r2Time: res.time, totalTime: res.dnf ? null : s.r1Time + res.time, splits: res.splits });
       }
+
+      if (s.isPlayer) {
+        liveRace.lastPlayerSplits = res;
+        liveRace.lastPlayerNote = res.dnf
+          ? `❌ Izlijetanje u ${res.dnfSector}. sektoru (DNF)`
+          : (tactic === 'risk' ? '🔥 Max rizik!' : tactic === 'safe' ? '🛡️ Sigurna vožnja!' : '⚖️ Normalan tempo.');
+      }
+
+      liveRace.currentIdx += 1;
+      checkLivePhaseTransition(race);
+      render();
+    }
 
     function simToEndOfRun() {
       if (!liveRace) return;
