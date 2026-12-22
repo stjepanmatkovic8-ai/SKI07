@@ -2350,14 +2350,10 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
         span.innerHTML = node.nodeValue.replace(flagRegex, m => toFlagImg(m));
         node.replaceWith(span);
       });
-    }
-    replaceFlags(document.body);
-    const obs = new MutationObserver(() => {
-      obs.disconnect();
-      replaceFlags(document.body);
-      obs.observe(document.body, { childList: true, subtree: true });
-    });
-    obs.observe(document.body, { childList: true, subtree: true });
+}
   })();
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js');
+  }
 </script>
 </html>
