@@ -1123,7 +1123,19 @@
       state.lastRaceId = race.id;
       saveState();
     }
-    function startLiveRace() {
+      function startLiveRace() {
+      let idx = state.calendar.findIndex(r => !r.done);
+      while (idx !== -1 && !state.retired && !canPlayerEnterRace(state.calendar[idx])) {
+        const r = state.calendar[idx];
+        const starters = buildStartersForRace(r, idx, state.calendar.length);
+        const rows = starters.map(s => {
+          const run1 = simOneSkierRun(s, r.disc, 1, 'normal');
+          if (run1.dnf) return { ...s, dnf: true, totalTime: null };
+          if (isTwoRunDisc(r.disc)) {
+            const run2 = simOneSkierRun(s, r.disc, 2, 'normal');
+            if (run2.dnf) return { ...s, dnf: true, totalTime: null };
+            return { ...s, dnf: false, totalTime: run1.time + run2.time };
+          }
           return { ...s, dnf: false, totalTime: run1.time };
         });
         commitRaceResults(r, rows);
