@@ -2246,11 +2246,11 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
       const bibIcon = id => (id === redId ? '🔴 ' : '') + (id === yellowId ? '🟡 ' : '');
       return `
         <div class="card">${btnHtml}</div>
-        ${meRes ? `<div class="me-banner">⛷️ Bib #${meRes.bib} • ${bibIcon(meRes.id)}${meRes.flag} ${meRes.name} • ${meRes.dnf ? 'DNF' : meRes.rank + '. mj.'} • ${meRes.gap}${meRes.pts > 0 ? ` • +${meRes.pts} bod.` : ''}</div>` : ''}
+        ${meRes ? `<div class="me-banner">⛷️ Bib #${meRes.bib} • ${bibIcon(meRes.id)}${meRes.flag} ${meRes.name} • ${meRes.dnq ? `DNQ (${meRes.rank}. mj.)` : meRes.dnf ? 'DNF' : meRes.rank + '. mj.'} • ${meRes.gap}${meRes.pts > 0 ? ` • +${meRes.pts} bod.` : ''}</div>` : ''}
         <div class="card">
           <div class="card-title"><span>${lastRace.flag} ${lastRace.venue} — ${DISC_NAMES[lastRace.disc]}</span><span class="muted">${lastRace.results.startersCount} skijaša</span></div>
           <table><thead><tr><th>#</th><th>Bib</th><th>Skijaš</th><th class="num">Vrijeme / Zaost.</th><th class="num">Bod.</th></tr></thead>
-          <tbody>${lastRace.results.rows.map(row => `<tr class="clickable-row ${row.isPlayer ? 'me-row' : ''}" onclick="openSkierProfile('${row.id.replace(/'/g, "\\'")}')"><td>${row.dnf ? 'DNF' : row.rank + '.'}</td><td>${row.bib}</td><td>${bibIcon(row.id)}${row.flag} ${row.name}</td><td class="num">${row.gap}</td><td class="num">${row.pts > 0 ? '+' + row.pts : '-'}</td></tr>`).join('')}</tbody></table>
+          <tbody>${lastRace.results.rows.map(row => `<tr class="clickable-row ${row.isPlayer ? 'me-row' : ''}" onclick="openSkierProfile('${row.id.replace(/'/g, "\\'")}')"><td>${row.dnq ? `DNQ (${row.rank}.)` : row.dnf ? 'DNF' : row.rank + '.'}</td><td>${row.bib}</td><td>${bibIcon(row.id)}${row.flag} ${row.name}</td><td class="num">${row.gap}</td><td class="num">${row.pts > 0 ? '+' + row.pts : '-'}</td></tr>`).join('')}</tbody></table>
         </div>`;
     }
 
