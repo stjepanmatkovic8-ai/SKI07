@@ -69,23 +69,9 @@
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
     }
 
-    .topbar-title h1 {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.2px;
-    }
-
-    .topbar-title p {
-      font-size: 12px;
-      color: #cbd5e1;
-      margin-top: 2px;
-    }
-
-    .topbar-actions {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+    .topbar-title h1 { font-size: 16px; font-weight: 800; letter-spacing: -0.2px; }
+    .topbar-title p { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
+    .topbar-actions { display: flex; gap: 6px; flex-shrink: 0; }
 
     .icon-btn {
       background: rgba(255, 255, 255, 0.14);
@@ -98,19 +84,9 @@
       cursor: pointer;
     }
 
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 12px;
-    }
+    .container { max-width: 720px; margin: 0 auto; padding: 12px; }
 
-    .nav-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
+    .nav-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
     .nav-tab {
       background: var(--card);
       border: 1px solid var(--border);
@@ -122,23 +98,10 @@
       cursor: pointer;
       text-align: center;
     }
+    .nav-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
 
-    .nav-tab.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    .sub-tabs {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 10px;
-      scrollbar-width: none;
-    }
+    .sub-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
     .sub-tabs::-webkit-scrollbar { display: none; }
-
     .sub-tab {
       background: var(--card);
       border: 1px solid var(--border);
@@ -151,12 +114,7 @@
       cursor: pointer;
       flex-shrink: 0;
     }
-
-    .sub-tab.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
+    .sub-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
 
     .card {
       background: var(--card);
@@ -196,32 +154,13 @@
     .btn-success { background: var(--success); }
     .btn-warning { background: var(--warning); color: #0f172a; }
     .btn-danger  { background: var(--danger); }
-    .btn-secondary {
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
+    .btn-secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
 
     .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .btn-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 
-    .stat-row {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 11px;
-      margin-bottom: 8px;
-    }
-
-    .stat-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 5px;
-      gap: 8px;
-    }
+    .stat-row { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; margin-bottom: 8px; }
+    .stat-header { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; margin-bottom: 5px; gap: 8px; }
 
     .plus-btn {
       background: var(--success);
@@ -235,12 +174,7 @@
       margin-left: 6px;
     }
 
-    .bar-bg {
-      height: 7px;
-      background: rgba(148, 163, 184, 0.22);
-      border-radius: 99px;
-      overflow: hidden;
-    }
+    .bar-bg { height: 7px; background: rgba(148, 163, 184, 0.22); border-radius: 99px; overflow: hidden; }
     .bar-fill { height: 100%; background: var(--primary); border-radius: 99px; transition: width 0.3s; }
 
     .tp-banner {
@@ -255,13 +189,7 @@
     }
     body.light .tp-banner { color: #047857; }
 
-    .disc-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 5px;
-      margin: 8px 0 10px;
-    }
-
+    .disc-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin: 8px 0 10px; }
     .disc-toggle {
       background: var(--card-2);
       border: 1px solid var(--border);
@@ -271,15 +199,8 @@
       cursor: pointer;
       color: var(--muted);
     }
-    .disc-toggle.on {
-      border-color: var(--primary);
-      background: rgba(59, 130, 246, 0.16);
-      color: var(--text);
-    }
-    .disc-toggle.disabled {
-      opacity: 0.45;
-      pointer-events: none;
-    }
+    .disc-toggle.on { border-color: var(--primary); background: rgba(59, 130, 246, 0.16); color: var(--text); }
+    .disc-toggle.disabled { opacity: 0.45; pointer-events: none; }
     .disc-toggle .d-code { font-size: 12px; font-weight: 800; display: block; }
     .disc-toggle .d-state { font-size: 10px; font-weight: 700; margin-top: 2px; display: block; }
     .disc-toggle.on .d-state { color: #60a5fa; }
@@ -294,44 +215,17 @@
       margin-bottom: 10px;
     }
 
-    .pb-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 5px;
-      margin-bottom: 10px;
-    }
-
-    .pb-box {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 7px 3px;
-      text-align: center;
-    }
+    .pb-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 10px; }
+    .pb-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 9px; padding: 7px 3px; text-align: center; }
     .pb-box span { display: block; font-size: 10px; color: var(--muted); font-weight: 700; }
     .pb-box strong { display: block; font-size: 12px; margin-top: 2px; }
 
-    .summary-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .summary-box {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-    }
+    .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .summary-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
     .summary-box .s-label { font-size: 11px; color: var(--muted); font-weight: 700; }
     .summary-box .s-val { font-size: 16px; font-weight: 800; margin-top: 4px; }
 
-    .sponsor-box {
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      border-radius: 11px;
-      padding: 10px;
-    }
+    .sponsor-box { background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 11px; padding: 10px; }
     .sponsor-controls { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
 
     select, input[type="text"], input[type="number"] {
@@ -356,52 +250,21 @@
       line-height: 1.45;
     }
 
-    .split-box {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin: 8px 0 4px;
-    }
-    .split-item {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 4px;
-      text-align: center;
-      font-size: 12px;
-    }
+    .split-box { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 8px 0 4px; }
+    .split-item { background: var(--card-2); border: 1px solid var(--border); border-radius: 8px; padding: 6px 4px; text-align: center; font-size: 12px; }
     .split-item .sp-label { font-size: 10px; color: var(--muted); display: block; }
     .split-green { color: #34d399; font-weight: 800; }
     .split-red { color: #f87171; font-weight: 800; }
 
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 99px;
-      font-size: 11px;
-      font-weight: 800;
-      background: rgba(59, 130, 246, 0.2);
-      color: #60a5fa;
-    }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 800; background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
     .badge-sp  { background: rgba(245, 158, 11, 0.22); color: #fbbf24; }
     .badge-zoi { background: rgba(16, 185, 129, 0.22); color: #34d399; }
     .badge-fin { background: rgba(168, 85, 247, 0.22); color: #c084fc; }
     .badge-era { background: rgba(244, 63, 94, 0.25); color: #fda4af; }
 
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th {
-      text-align: left;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 7px 5px;
-      border-bottom: 1px solid var(--border);
-    }
-    td {
-      padding: 8px 5px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
-      vertical-align: middle;
-    }
+    th { text-align: left; color: var(--muted); font-size: 11px; font-weight: 700; padding: 7px 5px; border-bottom: 1px solid var(--border); }
+    td { padding: 8px 5px; border-bottom: 1px solid rgba(148, 163, 184, 0.12); vertical-align: middle; }
     tr.clickable-row { cursor: pointer; }
     tr.me-row { background: var(--me-row); font-weight: 800; }
     tr.me-row td { color: #60a5fa; }
@@ -423,32 +286,10 @@
     .hof-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
 
     .wiki-p { font-size: 13px; line-height: 1.55; margin-bottom: 10px; }
-    .wiki-h {
-      font-size: 13px;
-      font-weight: 800;
-      color: #60a5fa;
-      margin: 14px 0 6px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 4px;
-    }
-    body.light .wiki-h { color: #1d4ed8; }
 
-    .cal-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 6px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
-      font-size: 13px;
-      gap: 8px;
-    }
+    .cal-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 6px; border-bottom: 1px solid rgba(148, 163, 184, 0.12); font-size: 13px; gap: 8px; }
     .cal-item.done { opacity: 0.72; }
-    .cal-item.next {
-      background: rgba(59, 130, 246, 0.14);
-      border-radius: 8px;
-      padding: 8px;
-      font-weight: 700;
-    }
+    .cal-item.next { background: rgba(59, 130, 246, 0.14); border-radius: 8px; padding: 8px; font-weight: 700; }
     .cal-rank-tag { font-size: 11px; font-weight: 800; color: #34d399; margin-right: 5px; }
     body.light .cal-rank-tag { color: #059669; }
 
@@ -484,7 +325,7 @@
       <h1 id="headerTitle">⛷️ FIS Era 2007/08</h1>
       <p id="headerSub">Učitavanje...</p>
     </div>
-   <div class="topbar-actions">
+    <div class="topbar-actions">
       <button class="icon-btn" id="themeBtn" onclick="toggleTheme()">☀️ Light</button>
       <button class="icon-btn" onclick="openNewCareerModal()">+ Novi</button>
       <button class="icon-btn" onclick="resetGame()">🔄 Reset</button>
@@ -498,20 +339,19 @@
       <button class="nav-tab" data-tab="standings" onclick="setMainTab('standings')">🏆 Poredak</button>
       <button class="nav-tab" data-tab="calendar" onclick="setMainTab('calendar')">📅 Kalendar</button>
     </div>
-
     <div id="appContent"></div>
   </div>
 
   <div id="skierProfileModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeSkierProfileModal()">
     <div class="modal" id="skierProfileBody"></div>
   </div>
-<div id="newCareerModal" class="modal-backdrop hidden">
+
+  <div id="newCareerModal" class="modal-backdrop hidden">
     <div class="modal">
       <div class="card-title">
         <span>🎿 Nova karijera (Era 2007/08 → 2025/26)</span>
         <button class="icon-btn" style="color:var(--text);border-color:var(--border)" onclick="closeNewCareerModal()">✕</button>
       </div>
-
       <div class="form-group">
         <label>Ime i prezime skijaša</label>
         <div style="display:flex;gap:6px">
@@ -519,7 +359,6 @@
           <button type="button" class="btn btn-secondary" style="width:auto;padding:0 12px" onclick="randomizeNameOnly()">🎲</button>
         </div>
       </div>
-
       <div class="btn-row" style="margin-bottom:10px">
         <div class="form-group" style="margin:0">
           <label>Država</label>
@@ -536,7 +375,6 @@
           </div>
         </div>
       </div>
-
       <div class="form-group">
         <label>Tip skijaša (brzi odabir)</label>
         <div class="btn-row-3">
@@ -545,7 +383,6 @@
           <button type="button" class="btn btn-secondary" style="padding:8px 4px;font-size:12px" onclick="applySkierArchetype('all')">⚖️ All-rounder</button>
         </div>
       </div>
-
       <div class="stat-row">
         <div class="stat-header"><span>SL — Slalom</span><span id="valSL">68/97</span></div>
         <input type="range" id="statSL" min="55" max="82" value="68" oninput="document.getElementById('valSL').textContent=this.value+'/97'" style="width:100%" />
@@ -566,7 +403,6 @@
         <div class="stat-header"><span>AC — Kombinacija (do 2019/20)</span><span id="valAC">65/97</span></div>
         <input type="range" id="statAC" min="55" max="82" value="65" oninput="document.getElementById('valAC').textContent=this.value+'/97'" style="width:100%" />
       </div>
-
       <div class="btn-row">
         <button type="button" class="btn btn-secondary" onclick="randomizeNewSkier()">🎲 Sve nasumično</button>
         <button type="button" class="btn btn-success" onclick="createNewCareer()">🚀 Započni 2007/08</button>
@@ -588,30 +424,17 @@
 
   <script>
     const STORAGE_KEY = 'fis_wc_era_2007_v1';
+    const IDB_NAME = 'fis_wc_era_db';
+    const IDB_STORE = 'save';
     const START_YEAR = 2007;
     const WC_POINTS = [100, 80, 60, 50, 45, 40, 36, 32, 29, 26, 24, 22, 20, 18, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1];
     const ALL_DISCS = ['SL', 'GS', 'SG', 'DH', 'AC'];
-    const DISC_NAMES = {
-      SL: 'Slalom',
-      GS: 'Veleslalom',
-      SG: 'Super-G',
-      DH: 'Spust',
-      AC: 'Kombinacija'
-    };
+    const DISC_NAMES = { SL: 'Slalom', GS: 'Veleslalom', SG: 'Super-G', DH: 'Spust', AC: 'Kombinacija' };
 
-    function isAcActive(seasonYear) {
-      return seasonYear <= 2019;
-    }
-
-    function getActiveDiscsForYear(seasonYear) {
-      return isAcActive(seasonYear) ? ['SL', 'GS', 'SG', 'DH', 'AC'] : ['SL', 'GS', 'SG', 'DH'];
-    }
-
-    function isTwoRunDisc(disc) {
-      return disc === 'SL' || disc === 'GS' || disc === 'AC';
-    }
-
-   function formatRaceTime(sec) {
+    function isAcActive(seasonYear) { return seasonYear <= 2019; }
+    function getActiveDiscsForYear(seasonYear) { return isAcActive(seasonYear) ? ['SL', 'GS', 'SG', 'DH', 'AC'] : ['SL', 'GS', 'SG', 'DH']; }
+    function isTwoRunDisc(disc) { return disc === 'SL' || disc === 'GS' || disc === 'AC'; }
+    function formatRaceTime(sec) {
       if (sec == null || isNaN(sec)) return '—';
       const m = Math.floor(sec / 60);
       const s = (sec % 60).toFixed(2).padStart(5, '0');
@@ -623,6 +446,7 @@
       { label: '❄️ Snijeg / Meka podloga', dnfMod: 0.02, riskBonus: 0.05 },
       { label: '🌫️ Magla / Smanjena vidljivost', dnfMod: 0.03, riskBonus: 0.08 }
     ];
+
     function getLeaderIds(disc) {
       const ov = buildStandingsList('overall');
       const dList = buildStandingsList(disc);
@@ -631,7 +455,66 @@
         redId: dList.length && dList[0].pts > 0 ? dList[0].id : null
       };
     }
-    
+
+    // --- IndexedDB spremanje (stotine MB umjesto 5 MB limita u localStorage) ---
+    function openSaveDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => req.result.createObjectStore(IDB_STORE);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function saveState() {
+      openSaveDB().then(db => {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put(JSON.stringify(state), STORAGE_KEY);
+      }).catch(e => {
+        console.warn('Greška pri spremanju u IndexedDB:', e);
+      });
+    }
+
+    function loadState() {
+      state = createInitialState('', RANDOM_NAMES[0], { SL: 68, GS: 66, SG: 62, DH: 61, AC: 65 });
+      openSaveDB().then(db => {
+        const tx = db.transaction(IDB_STORE, 'readonly');
+        const req = tx.objectStore(IDB_STORE).get(STORAGE_KEY);
+        req.onsuccess = () => {
+          if (req.result) {
+            try {
+              state = JSON.parse(req.result);
+              render();
+              return;
+            } catch (e) {}
+          }
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            try {
+              state = JSON.parse(raw);
+              saveState();
+              localStorage.removeItem(STORAGE_KEY);
+              render();
+              return;
+            } catch (e) {}
+          }
+          openNewCareerModal();
+        };
+      }).catch(() => {
+        openNewCareerModal();
+      });
+    }
+
+    function resetGame() {
+      if (!confirm('Resetirati cijelu igru i krenuti ispočetka?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      openSaveDB().then(db => {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).delete(STORAGE_KEY);
+      }).catch(() => {});
+      liveRace = null;
+      openNewCareerModal();
+    }
 
     const RANDOM_NAMES = [
       { code: 'HR', name: 'Hrvatska', flag: '🇭🇷', first: ['Marko','Petar','Tin','Jan','Karlo','Bruno','Lovro','Borna','Marin','Nikola','Dario','Fran','Jakov'], last: ['Novak','Radić','Božić','Kovačić','Babić','Horvat','Vuković','Matić','Pavić','Blažević','Jurić','Tomić','Marić'] },
@@ -666,7 +549,7 @@
       { code: 'NZ', name: 'Novi Zeland', flag: '🇳🇿', first: ['Oliver','Jack','Noah','Leo','Lucas','George','Charlie','Mason','Sam'], last: ['Smith','Wilson','Williams','Brown','Taylor','Anderson','Thompson','Campbell'] },
       { code: 'RS', name: 'Srbija', flag: '🇷🇸', first: ['Marko','Stefan','Nikola','Luka','Aleksandar','Filip','Nemanja','Uroš','Viktor'], last: ['Jovanović','Petrović','Nikolić','Marković','Đorđević','Stojanović','Ilić','Stanković'] },
       { code: 'BA', name: 'BiH', flag: '🇧🇦', first: ['Amar','Tarik','Emir','Dino','Haris','Luka','Marko','Stefan','Adnan'], last: ['Hodžić','Hadžić','Kovačević','Babić','Delić','Marić','Popović','Begić'] }
- ];
+    ];
 
     const SPONSORS = [
       { id: 'atomic', name: 'Atomic Racing', bonus: { SL: 1, GS: 1, SG: 0, DH: 0, AC: 1 }, desc: '+1 SL, +1 GS, +1 AC (doživotno)' },
@@ -831,8 +714,8 @@
       { name: 'Otmar Striedinger', flag: '🇦🇹', d: 2010, p: 2019, r: 2026, SL: 52, GS: 60, SG: 83, DH: 88, AC: 60 },
       { name: 'Fritz Dopfer', flag: '🇩🇪', d: 2007, p: 2015, r: 2020, SL: 90, GS: 89, SG: 58, DH: 52, AC: 64 },
       { name: 'Ondřej Bank', flag: '🇨🇿', d: 2001, p: 2015, r: 2016, SL: 76, GS: 80, SG: 78, DH: 79, AC: 88 },
-      { name: 'Boštjan Kline', flag: '🇸🇮', d: 2011, p: 2017, r: 2022, SL: 54, GS: 64, SG: 85, DH: 88, AC: 62 },
-      ];
+      { name: 'Boštjan Kline', flag: '🇸🇮', d: 2011, p: 2017, r: 2022, SL: 54, GS: 64, SG: 85, DH: 88, AC: 62 }
+    ];
 
     const LEGENDS_HOF = [
       { name: 'Ingemar Stenmark', flag: '🇸🇪', wins: { SL: 40, GS: 46, SG: 0, DH: 0, AC: 0 }, globes: { overall: 3, SL: 8, GS: 7, SG: 0, DH: 0, AC: 0 }, zoi: { g: 2, s: 0, b: 1 }, sp: { g: 5, s: 1, b: 1 } },
@@ -847,21 +730,10 @@
     ];
 
     let state = null;
-    let ui = {
-      mainTab: 'career',
-      careerSub: 'overview',
-      standingsSub: 'overall',
-      hofCat: 'wins_all',
-      theme: localStorage.getItem('fis_theme') || 'dark',
-      subTabScroll: 0
-    };
-
+    let ui = { mainTab: 'career', careerSub: 'overview', standingsSub: 'overall', hofCat: 'wins_all', theme: localStorage.getItem('fis_theme') || 'dark', subTabScroll: 0 };
     let liveRace = null;
 
-    function getSponsorObj(id) {
-      return SPONSORS.find(s => s.id === id) || null;
-    }
-
+    function getSponsorObj(id) { return SPONSORS.find(s => s.id === id) || null; }
     function getEffectiveStat(skier, disc, isPlayer = false) {
       let base = skier[disc] || 60;
       if (isPlayer && skier.sponsor) {
@@ -870,18 +742,10 @@
       }
       return base;
     }
-
-    function getSeasonLabel(startYear) {
-      return `${startYear}/${String(startYear + 1).slice(-2)}`;
-    }
-
+    function getSeasonLabel(startYear) { return `${startYear}/${String(startYear + 1).slice(-2)}`; }
     function addDiaryEntry(text) {
       if (state.retired && !text.includes('mirovinu')) return;
-      state.player.diary.push({
-        age: state.player.age,
-        season: getSeasonLabel(state.seasonYear),
-        text
-      });
+      state.player.diary.push({ age: state.player.age, season: getSeasonLabel(state.seasonYear), text });
     }
 
     function buildEraCalendar(seasonStartYear) {
@@ -903,20 +767,12 @@
         { venue: 'Bormio', flag: '🇮🇹', disc: 'DH', major: null, isFinale: false },
         { venue: 'Madonna di Campiglio', flag: '🇮🇹', disc: 'SL', major: null, isFinale: false }
       ];
-
-      if (seasonStartYear <= 2022) {
-        races.push({ venue: 'Zagreb (Sljeme)', flag: '🇭🇷', disc: 'SL', major: null, isFinale: false });
-      }
-
+      if (seasonStartYear <= 2022) races.push({ venue: 'Zagreb (Sljeme)', flag: '🇭🇷', disc: 'SL', major: null, isFinale: false });
       races.push(
         { venue: 'Adelboden', flag: '🇨🇭', disc: 'GS', major: null, isFinale: false },
         { venue: 'Adelboden', flag: '🇨🇭', disc: 'SL', major: null, isFinale: false }
       );
-
-      if (acOn) {
-        races.push({ venue: 'Wengen', flag: '🇨🇭', disc: 'AC', major: null, isFinale: false });
-      }
-
+      if (acOn) races.push({ venue: 'Wengen', flag: '🇨🇭', disc: 'AC', major: null, isFinale: false });
       races.push(
         { venue: 'Wengen', flag: '🇨🇭', disc: 'DH', major: null, isFinale: false },
         { venue: 'Wengen', flag: '🇨🇭', disc: 'SL', major: null, isFinale: false },
@@ -924,23 +780,13 @@
         { venue: 'Kitzbühel', flag: '🇦🇹', disc: 'DH', major: null, isFinale: false },
         { venue: 'Kitzbühel', flag: '🇦🇹', disc: 'SL', major: null, isFinale: false }
       );
-
-      if (acOn && seasonStartYear <= 2015) {
-        races.push({ venue: 'Kitzbühel', flag: '🇦🇹', disc: 'AC', major: null, isFinale: false });
-      }
-
+      if (acOn && seasonStartYear <= 2015) races.push({ venue: 'Kitzbühel', flag: '🇦🇹', disc: 'AC', major: null, isFinale: false });
       races.push(
         { venue: 'Schladming', flag: '🇦🇹', disc: 'SL', major: null, isFinale: false },
         { venue: 'Garmisch-Partenkirchen', flag: '🇩🇪', disc: 'DH', major: null, isFinale: false }
       );
-
-      if (acOn) {
-        races.push({ venue: seasonStartYear % 2 === 0 ? 'Chamonix' : 'Bansko', flag: seasonStartYear % 2 === 0 ? '🇫🇷' : '🇧🇬', disc: 'AC', major: null, isFinale: false });
-      }
-      if (acOn && seasonStartYear <= 2012) {
-        races.push({ venue: "Val d'Isère / Soči", flag: '🇫🇷', disc: 'AC', major: null, isFinale: false });
-      }
-
+      if (acOn) races.push({ venue: seasonStartYear % 2 === 0 ? 'Chamonix' : 'Bansko', flag: seasonStartYear % 2 === 0 ? '🇫🇷' : '🇧🇬', disc: 'AC', major: null, isFinale: false });
+      if (acOn && seasonStartYear <= 2012) races.push({ venue: "Val d'Isère / Soči", flag: '🇫🇷', disc: 'AC', major: null, isFinale: false });
       races.push(
         { venue: 'Garmisch-Partenkirchen', flag: '🇩🇪', disc: 'GS', major: null, isFinale: false },
         { venue: 'Kvitfjell', flag: '🇳🇴', disc: 'DH', major: null, isFinale: false },
@@ -948,45 +794,26 @@
         { venue: 'Kranjska Gora', flag: '🇸🇮', disc: 'GS', major: null, isFinale: false },
         { venue: 'Kranjska Gora', flag: '🇸🇮', disc: 'SL', major: null, isFinale: false }
       );
-
       const maj = MAJOR_EVENTS[endYear];
       if (maj) {
         const majDiscs = endYear <= 2022 ? ['DH', 'SG', 'AC', 'GS', 'SL'] : ['DH', 'SG', 'GS', 'SL'];
-        const majorRaces = majDiscs.map(d => ({
-          venue: maj.host, flag: maj.flag, disc: d, major: maj.type, isFinale: false
-        }));
+        const majorRaces = majDiscs.map(d => ({ venue: maj.host, flag: maj.flag, disc: d, major: maj.type, isFinale: false }));
         races.splice(22, 0, ...majorRaces);
       }
-
       const fin = FINALS_BY_YEAR[endYear] || { venue: 'Lenzerheide', flag: '🇨🇭' };
-      ['DH', 'SG', 'GS', 'SL'].forEach(d => {
-        races.push({ venue: `${fin.venue} (Finale)`, flag: fin.flag, disc: d, major: null, isFinale: true });
-      });
-
+      ['DH', 'SG', 'GS', 'SL'].forEach(d => races.push({ venue: `${fin.venue} (Finale)`, flag: fin.flag, disc: d, major: null, isFinale: true }));
       return races.map((r, i) => ({ id: i + 1, ...r, done: false, results: null }));
     }
 
     function getHistoricalRating(baseVal, year, d, p, r) {
       if (year < d || year > r) return baseVal;
       if (year === p) return baseVal;
-      if (year < p) {
-        const diff = p - year;
-        return Math.max(58, Math.round(baseVal - Math.min(14, diff * 1.9)));
-      }
-      const diff = year - p;
-      return Math.max(60, Math.round(baseVal - Math.min(12, diff * 1.6)));
+      if (year < p) return Math.max(58, Math.round(baseVal - Math.min(14, (p - year) * 1.9)));
+      return Math.max(60, Math.round(baseVal - Math.min(12, (year - p) * 1.6)));
     }
-
-   function pickRivalActiveDiscs(rival) {
-      return {
-        SL: rival.SL >= 68,
-        GS: rival.GS >= 68,
-        SG: rival.SG >= 66,
-        DH: rival.DH >= 66,
-        AC: rival.AC >= 66
-      };
+    function pickRivalActiveDiscs(rival) {
+      return { SL: rival.SL >= 68, GS: rival.GS >= 68, SG: rival.SG >= 66, DH: rival.DH >= 66, AC: rival.AC >= 66 };
     }
-
     function makeHistoricalRival(h, seasonYear, idx) {
       const SL = getHistoricalRating(h.SL, seasonYear, h.d, h.p, h.r);
       const GS = getHistoricalRating(h.GS, seasonYear, h.d, h.p, h.r);
@@ -994,15 +821,9 @@
       const DH = getHistoricalRating(h.DH, seasonYear, h.d, h.p, h.r);
       const AC = getHistoricalRating(h.AC, seasonYear, h.d, h.p, h.r);
       const riv = {
-        id: 'h_' + idx + '_' + h.name.replace(/\s+/g, '_'),
-        name: h.name,
-        flag: h.flag,
-        age: Math.max(18, 22 + (seasonYear - h.d)),
-        debutYear: h.d,
-        peakYear: h.p,
-        retireYear: h.r,
-        base: { SL: h.SL, GS: h.GS, SG: h.SG, DH: h.DH, AC: h.AC },
-        SL, GS, SG, DH, AC,
+        id: 'h_' + idx + '_' + h.name.replace(/\s+/g, '_'), name: h.name, flag: h.flag,
+        age: Math.max(18, 22 + (seasonYear - h.d)), debutYear: h.d, peakYear: h.p, retireYear: h.r,
+        base: { SL: h.SL, GS: h.GS, SG: h.SG, DH: h.DH, AC: h.AC }, SL, GS, SG, DH, AC,
         wins: h.wins ? { ...h.wins } : { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
         globes: h.globes ? { ...h.globes } : { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
         zoi: h.zoi ? { ...h.zoi } : { g: 0, s: 0, b: 0 },
@@ -1010,13 +831,10 @@
         pts: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
         wcsl: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
         seasonWins: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
-        retired: false,
-        isHistorical: true
+        retired: false, isHistorical: true
       };
       riv.activeDiscs = pickRivalActiveDiscs(riv);
-      ALL_DISCS.forEach(d => {
-        riv.wcsl[d] = riv.activeDiscs[d] ? Math.max(0, Math.round(Math.pow(Math.max(0, riv[d] - 72), 2) * 1.15)) : 0;
-      });
+      ALL_DISCS.forEach(d => { riv.wcsl[d] = riv.activeDiscs[d] ? Math.max(0, Math.round(Math.pow(Math.max(0, riv[d] - 72), 2) * 1.15)) : 0; });
       return riv;
     }
 
@@ -1034,18 +852,15 @@
       else if (style < 0.8) { SG = 68 + Math.floor(Math.random() * 10); DH = 68 + Math.floor(Math.random() * 10); AC = 62 + Math.floor(Math.random() * 10); }
       else { SL = 66 + Math.floor(Math.random() * 9); GS = 66 + Math.floor(Math.random() * 9); SG = 66 + Math.floor(Math.random() * 9); DH = 66 + Math.floor(Math.random() * 9); AC = 68 + Math.floor(Math.random() * 9); }
       const r = {
-        id: 'f_' + Date.now() + '_' + idx,
-        name, flag: c.flag, age: 19 + Math.floor(Math.random() * 8),
+        id: 'f_' + Date.now() + '_' + idx, name, flag: c.flag, age: 19 + Math.floor(Math.random() * 8),
         SL, GS, SG, DH, AC,
         wins: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
         globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
-        zoi: { g: 0, s: 0, b: 0 },
-        sp: { g: 0, s: 0, b: 0 },
+        zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 },
         pts: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
         wcsl: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
         seasonWins: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
-        retired: false,
-        isHistorical: false
+        retired: false, isHistorical: false
       };
       r.activeDiscs = pickRivalActiveDiscs(r);
       return r;
@@ -1053,94 +868,41 @@
 
     function createInitialState(name, countryObj, stats) {
       const rivals = [];
-      const activeNames = new Set([name.trim() || 'Marko Novak']);
+      const activeNames = new Set([name.trim() || 'Novi Skijaš']);
       HISTORICAL_DB.forEach((h, idx) => {
         if (h.d <= START_YEAR && h.r >= START_YEAR) {
           rivals.push(makeHistoricalRival(h, START_YEAR, idx));
           activeNames.add(h.name);
         }
       });
-      while (rivals.length < 155) {
-        rivals.push(createFillerRival(rivals.length, activeNames));
-      }
-
+      while (rivals.length < 155) rivals.push(createFillerRival(rivals.length, activeNames));
       return {
-        seasonYear: START_YEAR,
-        retired: false,
-        retiredAge: null,
-        pendingCalendarSetup: false,
+        seasonYear: START_YEAR, retired: false, retiredAge: null, pendingCalendarSetup: false,
         player: {
-          name: name.trim() || 'Marko Novak',
-          flag: countryObj.flag,
-          countryName: countryObj.name,
-          age: 17,
-          SL: stats.SL,
-          GS: stats.GS,
-          SG: stats.SG,
-          DH: stats.DH,
-          AC: stats.AC,
-          trainingPts: 0,
-          active: { SL: true, GS: true, SG: true, DH: true, AC: true },
-          sponsor: null,
+          name: name.trim() || 'Novi Skijaš', flag: countryObj.flag, countryName: countryObj.name, age: 17,
+          SL: stats.SL, GS: stats.GS, SG: stats.SG, DH: stats.DH, AC: stats.AC,
+          trainingPts: 0, active: { SL: true, GS: true, SG: true, DH: true, AC: true }, sponsor: null,
           pts: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
           wcsl: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
           seasonWins: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
           wins: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
-          podiums: { p1: 0, p2: 0, p3: 0 },
-          racesStarts: 0,
-          seasonStarts: 0,
+          podiums: { p1: 0, p2: 0, p3: 0 }, racesStarts: 0, seasonStarts: 0,
           careerBest: { SL: null, GS: null, SG: null, DH: null, AC: null },
-          firstPointsDone: false,
-          firstWinInfo: null,
-          firstPodiumInfo: null,
+          firstPointsDone: false, firstWinInfo: null, firstPodiumInfo: null,
           globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
           globeYears: { overall: [], SL: [], GS: [], SG: [], DH: [], AC: [] },
-          globeTrophies: [],
-          zoi: { g: 0, s: 0, b: 0 },
-          sp: { g: 0, s: 0, b: 0 },
-          majorMedals: [],
-          majorHistory: [],
-          seasonHistory: [],
-          diary: []
+          globeTrophies: [], zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 },
+          majorMedals: [], majorHistory: [], seasonHistory: [], diary: []
         },
-        rivals,
-        retiredRivals: [],
-        calendar: buildEraCalendar(START_YEAR),
-        lastRaceId: null
+        rivals, retiredRivals: [], calendar: buildEraCalendar(START_YEAR), lastRaceId: null
       };
     }
 
-        function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        console.warn('localStorage je pun, spremanje preskočeno:', e);
-      }
-    }
-    function loadState() {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        try { state = JSON.parse(raw); return; } catch (e) {}
-      }
-      state = createInitialState('', RANDOM_NAMES[0], { SL: 68, GS: 66, SG: 62, DH: 61, AC: 65 });
-      setTimeout(() => { openNewCareerModal(); }, 0);
-    }
-    function resetGame() {
-      if (!confirm('Resetirati cijelu igru i krenuti ispočetka?')) return;
-      localStorage.removeItem(STORAGE_KEY);
-      liveRace = null;
-      openNewCareerModal();
-    }
-    function toggleTheme() {
-      ui.theme = ui.theme === 'dark' ? 'light' : 'dark';
-      localStorage.setItem('fis_theme', ui.theme);
-      applyTheme();
-    }
+    function toggleTheme() { ui.theme = ui.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('fis_theme', ui.theme); applyTheme(); }
     function applyTheme() {
       if (ui.theme === 'light') { document.body.classList.add('light'); document.getElementById('themeBtn').textContent = '🌙 Dark'; }
       else { document.body.classList.remove('light'); document.getElementById('themeBtn').textContent = '☀️ Light'; }
     }
-
     function setMainTab(tab) {
       ui.mainTab = tab; ui.subTabScroll = 0;
       document.querySelectorAll('.nav-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
@@ -1151,29 +913,20 @@
     function setHofCat(cat) { ui.hofCat = cat; render(); }
 
     function spendTrainingPoint(disc) {
-      if (state.retired || state.player.trainingPts <= 0) return;
-      if (state.player[disc] >= 97) return;
-      state.player[disc] += 1;
-      state.player.trainingPts -= 1;
-      saveState(); render();
+      if (state.retired || state.player.trainingPts <= 0 || state.player[disc] >= 97) return;
+      state.player[disc] += 1; state.player.trainingPts -= 1; saveState(); render();
     }
-
     function toggleDiscipline(disc) {
-      if (state.retired) return;
-      if (disc === 'AC' && !isAcActive(state.seasonYear)) return;
-      const activeDiscsNow = getActiveDiscsForYear(state.seasonYear);
-      const count = activeDiscsNow.filter(d => state.player.active[d]).length;
+      if (state.retired || (disc === 'AC' && !isAcActive(state.seasonYear))) return;
+      const count = getActiveDiscsForYear(state.seasonYear).filter(d => state.player.active[d]).length;
       if (state.player.active[disc] && count <= 1) { alert('Moraš imati barem jednu aktivnu disciplinu!'); return; }
-      state.player.active[disc] = !state.player.active[disc];
-      saveState(); render();
+      state.player.active[disc] = !state.player.active[disc]; saveState(); render();
     }
-
     function signSponsor() {
       if (state.player.sponsor) return;
       const sel = document.getElementById('sponsorSelect');
       if (!sel || !sel.value) return;
-      state.player.sponsor = sel.value;
-      saveState(); render();
+      state.player.sponsor = sel.value; saveState(); render();
     }
 
     function getWorkloadModifier(activeCount, progressRatio) {
@@ -1193,37 +946,29 @@
       if (disc === 'AC' && !isAcActive(state.seasonYear) && !race.major) return false;
       if (!state.player.active[disc]) return false;
       if (race.isFinale || race.venue.includes('(Finale)')) {
-        const discStanding = buildStandingsList(disc);
-        const top25Ids = new Set(discStanding.slice(0, 25).filter(x => x.pts > 0).map(x => x.id));
+        const top25Ids = new Set(buildStandingsList(disc).slice(0, 25).filter(x => x.pts > 0).map(x => x.id));
         return top25Ids.has('player') || state.player.pts.overall >= 500;
       }
       return true;
     }
 
     function getNextRace() { return state.calendar.find(r => !r.done) || null; }
-    function getNextPlayerRace() {
-      if (state.retired) return getNextRace();
-      return state.calendar.find(r => !r.done && canPlayerEnterRace(r)) || null;
-    }
+    function getNextPlayerRace() { return state.retired ? getNextRace() : (state.calendar.find(r => !r.done && canPlayerEnterRace(r)) || null); }
 
     function assignFisBibs(starters, disc) {
       starters.sort((a, b) => (b.seasonPts - a.seasonPts) || (b.wcsl - a.wcsl) || (b.rating - a.rating));
       const shuffle = arr => arr.sort(() => Math.random() - 0.5);
       let ordered = [];
       if (disc === 'SL' || disc === 'GS') {
-        const g1 = shuffle(starters.slice(0, 7));
-        const g2 = shuffle(starters.slice(7, 15));
-        const g3 = starters.slice(15);
-        ordered = [...g1, ...g2, ...g3];
+        ordered = [...shuffle(starters.slice(0, 7)), ...shuffle(starters.slice(7, 15)), ...starters.slice(15)];
       } else {
         const top10 = shuffle(starters.slice(0, 10));
         const mid10 = shuffle(starters.slice(10, 20));
-        const rest = starters.slice(20);
         const first20 = [];
         for (let i = 0; i < 5; i++) if (mid10[i]) first20.push(mid10[i]);
         top10.forEach(x => first20.push(x));
         for (let i = 5; i < 10; i++) if (mid10[i]) first20.push(mid10[i]);
-        ordered = [...first20, ...rest];
+        ordered = [...first20, ...starters.slice(20)];
       }
       ordered.forEach((s, i) => { s.bib = i + 1; });
       return ordered;
@@ -1234,7 +979,6 @@
       const isFinale = Boolean(race.isFinale || race.venue.includes('(Finale)'));
       const progressRatio = totalRaces > 1 ? raceIndex / (totalRaces - 1) : 0;
       let starters = [];
-
       state.rivals.forEach(r => {
         if (r.retired || !r.activeDiscs[disc]) return;
         const rCount = getActiveDiscsForYear(state.seasonYear).filter(d => r.activeDiscs[d]).length || 2;
@@ -1242,53 +986,41 @@
         starters.push({
           id: r.id, name: r.name, flag: r.flag, isPlayer: false,
           seasonPts: r.pts[disc] || 0, overallPts: r.pts.overall || 0, wcsl: r.wcsl[disc] || 0,
-          rating: getEffectiveStat(r, disc, false) + mod.ratingMod,
-          dnfChance: mod.dnfChance
+          rating: getEffectiveStat(r, disc, false) + mod.ratingMod, dnfChance: mod.dnfChance
         });
       });
-
       if (!state.retired && state.player.active[disc]) {
         const pCount = getActiveDiscsForYear(state.seasonYear).filter(d => state.player.active[d]).length || 1;
         const pMod = getWorkloadModifier(pCount, progressRatio);
         starters.push({
           id: 'player', name: state.player.name, flag: state.player.flag, isPlayer: true,
           seasonPts: state.player.pts[disc] || 0, overallPts: state.player.pts.overall || 0, wcsl: state.player.wcsl[disc] || 0,
-          rating: getEffectiveStat(state.player, disc, true) + pMod.ratingMod,
-          dnfChance: pMod.dnfChance
+          rating: getEffectiveStat(state.player, disc, true) + pMod.ratingMod, dnfChance: pMod.dnfChance
         });
       }
-
       if (isFinale) {
         const byPts = [...starters].sort((a, b) => b.seasonPts - a.seasonPts || b.wcsl - a.wcsl);
         const top25 = new Set(byPts.slice(0, 25).filter(x => x.seasonPts > 0).map(x => x.id));
         starters = starters.filter(s => top25.has(s.id) || s.overallPts >= 500);
       }
-
       return assignFisBibs(starters, disc);
     }
-function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
+
+    function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
       const baseTime = disc === 'DH' ? 112.0 : disc === 'SG' ? 78.0 : (disc === 'AC' ? (runNum === 1 ? 82.0 : 52.0) : (disc === 'GS' ? 71.0 : 54.0));
       let tacTime = 0, tacDnf = 0;
       if (tactic === 'risk') { tacTime = -0.52; tacDnf = 0.045; }
       else if (tactic === 'safe') { tacTime = +0.42; tacDnf = -0.04; }
-
       const totalDnf = Math.max(0.01, Math.min(0.14, (skier.dnfChance * 0.65) + tacDnf + (skier.bib > 30 ? 0.008 : 0)));
-      if (Math.random() < totalDnf) {
-        const dnfSector = 1 + Math.floor(Math.random() * 3);
-        return { dnf: true, time: null, dnfSector, splits: null };
-      }
-
+      if (Math.random() < totalDnf) return { dnf: true, time: null, dnfSector: 1 + Math.floor(Math.random() * 3), splits: null };
       const bibPenalty = Math.min(0.6, (skier.bib - 1) * 0.006);
       const skillGap = (96 - skier.rating) * (isTwoRunDisc(disc) ? 0.075 : 0.13);
       const swing = (Math.random() - 0.48) * (isTwoRunDisc(disc) ? 0.95 : 1.55);
       const total = baseTime + Math.max(-0.5, skillGap + bibPenalty + swing + tacTime);
-      const s1 = total * 0.32 + (Math.random() - 0.5) * 0.18;
-      const s2 = total * 0.65 + (Math.random() - 0.5) * 0.22;
-      const s3 = total * 0.86 + (Math.random() - 0.5) * 0.14;
-      return { dnf: false, time: total, splits: [s1, s2, s3, total] };
+      return { dnf: false, time: total, splits: [total * 0.32 + (Math.random() - 0.5) * 0.18, total * 0.65 + (Math.random() - 0.5) * 0.22, total * 0.86 + (Math.random() - 0.5) * 0.14, total] };
     }
 
-      function commitRaceResults(race, allRows) {
+    function commitRaceResults(race, allRows) {
       const disc = race.disc;
       const isFinale = Boolean(race.isFinale || race.venue.includes('(Finale)'));
       const maxScoringPos = isFinale ? 15 : 30;
@@ -1299,13 +1031,8 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
       finished.forEach((f, idx) => {
         const fRounded = Number(f.totalTime.toFixed(2));
         const prev = idx > 0 ? finished[idx - 1] : null;
-        const prevRounded = prev ? Number(prev.totalTime.toFixed(2)) : null;
-        if (prev && fRounded === prevRounded) {
-          f.rank = prev.rank;
-        } else {
-          curRank = idx + 1;
-          f.rank = curRank;
-        }
+        if (prev && fRounded === Number(prev.totalTime.toFixed(2))) f.rank = prev.rank;
+        else { curRank = idx + 1; f.rank = curRank; }
         const _m = Math.floor(fRounded / 60);
         const _s = (fRounded % 60).toFixed(2).padStart(5, '0');
         f.gap = f.rank === 1 ? (_m > 0 ? `${_m}:${_s}` : `${_s}`) : '+' + (fRounded - leaderTimeRounded).toFixed(2);
@@ -1325,12 +1052,9 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
             if (riv) riv.wcsl[disc] = Math.round((riv.wcsl[disc] || 0) * wcslKeep + res.pts);
           }
         }
-
         if (res.isPlayer) {
           if (state.player.racesStarts === 0) addDiaryEntry(`Debi u Svjetskom kupu (${race.venue} — ${disc})!`);
-          state.player.racesStarts += 1;
-          state.player.seasonStarts += 1;
-
+          state.player.racesStarts += 1; state.player.seasonStarts += 1;
           if (race.major) {
             state.player.majorHistory.unshift({ year: state.seasonYear + 1, type: race.major, host: race.venue, disc, rank: res.dnf ? 'DNF' : res.rank + '.' });
             if (!res.dnf && res.rank <= 3) {
@@ -1341,16 +1065,10 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
               addDiaryEntry(`${medalName} na ${race.major} (${race.venue} — ${disc})!`);
             }
           } else {
-            if (!res.dnf && res.rank) {
-              if (!state.player.careerBest[disc] || res.rank < state.player.careerBest[disc]) state.player.careerBest[disc] = res.rank;
-            }
+            if (!res.dnf && res.rank && (!state.player.careerBest[disc] || res.rank < state.player.careerBest[disc])) state.player.careerBest[disc] = res.rank;
             if (res.pts > 0) {
-              state.player.pts.overall += res.pts;
-              state.player.pts[disc] += res.pts;
-              if (!state.player.firstPointsDone) {
-                state.player.firstPointsDone = true;
-                addDiaryEntry(`Prvi bodovi u Svjetskom kupu (${race.venue} — ${disc}, ${res.rank}. mj.)!`);
-              }
+              state.player.pts.overall += res.pts; state.player.pts[disc] += res.pts;
+              if (!state.player.firstPointsDone) { state.player.firstPointsDone = true; addDiaryEntry(`Prvi bodovi u Svjetskom kupu (${race.venue} — ${disc}, ${res.rank}. mj.)!`); }
             }
             if (!res.dnf && res.rank <= 3) {
               if (!state.player.firstPodiumInfo) {
@@ -1358,10 +1076,8 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
                 addDiaryEntry(`Prvo postolje u karijeri (${race.venue} — ${disc}, ${res.rank}. mj.)!`);
               }
               if (res.rank === 1) {
-                state.player.podiums.p1 += 1;
-                state.player.wins[disc] = (state.player.wins[disc] || 0) + 1;
-                state.player.seasonWins.overall += 1;
-                state.player.seasonWins[disc] = (state.player.seasonWins[disc] || 0) + 1;
+                state.player.podiums.p1 += 1; state.player.wins[disc] = (state.player.wins[disc] || 0) + 1;
+                state.player.seasonWins.overall += 1; state.player.seasonWins[disc] = (state.player.seasonWins[disc] || 0) + 1;
                 if (!state.player.firstWinInfo) {
                   state.player.firstWinInfo = `${race.venue} (${disc}, ${state.seasonYear + 1}.)`;
                   addDiaryEntry(`🏆 Prva pobjeda u Svjetskom kupu (${race.venue} — ${disc})!`);
@@ -1380,28 +1096,15 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
             }
           } else {
             if (res.pts > 0) { riv.pts.overall += res.pts; riv.pts[disc] += res.pts; }
-            if (!res.dnf && res.rank === 1) {
-              riv.wins[disc] = (riv.wins[disc] || 0) + 1;
-              riv.seasonWins.overall += 1;
-              riv.seasonWins[disc] = (riv.seasonWins[disc] || 0) + 1;
-            }
+            if (!res.dnf && res.rank === 1) { riv.wins[disc] = (riv.wins[disc] || 0) + 1; riv.seasonWins.overall += 1; riv.seasonWins[disc] = (riv.seasonWins[disc] || 0) + 1; }
           }
         }
       });
 
-   race.done = true;
+      race.done = true;
       race.results = { startersCount: finalRows.length, rows: finalRows };
       state.lastRaceId = race.id;
       saveState();
-    }
-
-    function getLeaderIds(disc) {
-      const ov = buildStandingsList('overall');
-      const dList = buildStandingsList(disc);
-      return {
-        yellowId: ov.length && ov[0].pts > 0 ? ov[0].id : null,
-        redId: dList.length && dList[0].pts > 0 ? dList[0].id : null
-      };
     }
 
     function startLiveRace() {
@@ -1422,25 +1125,14 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
         commitRaceResults(r, rows);
         idx = state.calendar.findIndex(x => !x.done);
       }
-
       if (idx === -1) { render(); return; }
       const race = state.calendar[idx];
-      const starters = buildStartersForRace(race, idx, state.calendar.length);
-
       liveRace = {
-        raceId: race.id,
-        weather: WEATHER_LIST[Math.floor(Math.random() * WEATHER_LIST.length)],
-        raceIndex: idx,
-        run: 1,
-        twoRun: isTwoRunDisc(race.disc),
-        starters,
-        currentIdx: 0,
-        doneRun1: [],
-        doneRun2: [],
-        lastPlayerSplits: null,
-        lastPlayerNote: null,
-        run1Finished: false,
-        raceFinished: false
+        raceId: race.id, weather: WEATHER_LIST[Math.floor(Math.random() * WEATHER_LIST.length)],
+        raceIndex: idx, run: 1, twoRun: isTwoRunDisc(race.disc),
+        starters: buildStartersForRace(race, idx, state.calendar.length),
+        currentIdx: 0, doneRun1: [], doneRun2: [], lastPlayerSplits: null, lastPlayerNote: null,
+        run1Finished: false, raceFinished: false
       };
       render();
     }
@@ -1450,60 +1142,20 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
       const race = state.calendar.find(r => r.id === liveRace.raceId);
       const s = liveRace.starters[liveRace.currentIdx];
       if (!s) return;
-
       const res = simOneSkierRun(s, race.disc, liveRace.run, s.isPlayer ? tactic : 'normal');
       const targetArr = liveRace.run === 1 ? liveRace.doneRun1 : liveRace.doneRun2;
-
-      if (liveRace.run === 1) {
-        targetArr.push({ ...s, dnf: res.dnf, r1Time: res.time, totalTime: res.time, splits: res.splits });
-      } else {
-        targetArr.push({ ...s, dnf: res.dnf, r2Time: res.time, totalTime: res.dnf ? null : s.r1Time + res.time, splits: res.splits });
-      }
-
+      if (liveRace.run === 1) targetArr.push({ ...s, dnf: res.dnf, r1Time: res.time, totalTime: res.time, splits: res.splits });
+      else targetArr.push({ ...s, dnf: res.dnf, r2Time: res.time, totalTime: res.dnf ? null : s.r1Time + res.time, splits: res.splits });
       if (s.isPlayer) {
         liveRace.lastPlayerSplits = res;
-        liveRace.lastPlayerNote = res.dnf
-          ? `❌ Izlijetanje u ${res.dnfSector}. sektoru (DNF)`
-          : (tactic === 'risk' ? '🔥 Max rizik!' : tactic === 'safe' ? '🛡️ Sigurna vožnja!' : '⚖️ Normalan tempo.');
+        liveRace.lastPlayerNote = res.dnf ? `❌ Izlijetanje u ${res.dnfSector}. sektoru (DNF)` : (tactic === 'risk' ? '🔥 Max rizik!' : tactic === 'safe' ? '🛡️ Sigurna vožnja!' : '⚖️ Normalan tempo.');
       }
-
       liveRace.currentIdx += 1;
       checkLivePhaseTransition(race);
       render();
     }
 
-        window.onerror = function(msg, url, line) {
-      alert("GREŠKA: " + msg + "\nRedak: " + line);
-    };
-
-    function stepLiveSkier(tactic = 'normal') {
-      if (!liveRace || liveRace.raceFinished) return;
-      const race = state.calendar.find(r => r.id === liveRace.raceId);
-      const s = liveRace.starters[liveRace.currentIdx];
-      if (!s) return;
-
-      const res = simOneSkierRun(s, race.disc, liveRace.run, s.isPlayer ? tactic : 'normal');
-      const targetArr = liveRace.run === 1 ? liveRace.doneRun1 : liveRace.doneRun2;
-
-            if (liveRace.run === 1) {
-        targetArr.push({ ...s, dnf: res.dnf, r1Time: res.time, totalTime: res.time, splits: res.splits });
-      } else {
-        targetArr.push({ ...s, dnf: res.dnf, r2Time: res.time, totalTime: res.dnf ? null : s.r1Time + res.time, splits: res.splits });
-      }
-
-      if (s.isPlayer) {
-        liveRace.lastPlayerSplits = res;
-        liveRace.lastPlayerNote = res.dnf
-          ? `❌ Izlijetanje u ${res.dnfSector}. sektoru (DNF)`
-          : (tactic === 'risk' ? '🔥 Max rizik!' : tactic === 'safe' ? '🛡️ Sigurna vožnja!' : '⚖️ Normalan tempo.');
-      }
-
-      liveRace.currentIdx += 1;
-      checkLivePhaseTransition(race);
-      render();
-    }
-
-        function simUntilPlayer() {
+    function simUntilPlayer() {
       if (!liveRace) return;
       const race = state.calendar.find(r => r.id === liveRace.raceId);
       while (liveRace.currentIdx < liveRace.starters.length) {
@@ -1519,7 +1171,7 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
       render();
     }
 
-        function simToEndOfRun() {
+    function simToEndOfRun() {
       if (!liveRace) return;
       const race = state.calendar.find(r => r.id === liveRace.raceId);
       while (liveRace.currentIdx < liveRace.starters.length) {
@@ -1536,34 +1188,22 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
 
     function startRun2() {
       if (!liveRace || !liveRace.run1Finished) return;
-      const top30 = liveRace.doneRun1
-        .filter(x => !x.dnf)
-        .sort((a, b) => a.r1Time - b.r1Time)
-        .slice(0, 30)
-        .map((x, idx) => ({ ...x, r1Rank: idx + 1 }));
+      const top30 = liveRace.doneRun1.filter(x => !x.dnf).sort((a, b) => a.r1Time - b.r1Time).slice(0, 30).map((x, idx) => ({ ...x, r1Rank: idx + 1 }));
       liveRace.starters = top30.reverse().map((x, idx) => ({ ...x, r2Bib: idx + 1 }));
-      liveRace.run = 2;
-      liveRace.currentIdx = 0;
-      liveRace.run1Finished = false;
-      liveRace.lastPlayerSplits = null;
-      liveRace.lastPlayerNote = null;
+      liveRace.run = 2; liveRace.currentIdx = 0; liveRace.run1Finished = false;
+      liveRace.lastPlayerSplits = null; liveRace.lastPlayerNote = null;
       render();
     }
 
-
-        function checkLivePhaseTransition(race) {
+    function checkLivePhaseTransition(race) {
       if (!liveRace || liveRace.currentIdx < liveRace.starters.length) return;
       if (liveRace.twoRun && liveRace.run === 1) {
         const me = liveRace.doneRun1.find(x => x.isPlayer);
         const qualified = liveRace.doneRun1.filter(x => !x.dnf).sort((a, b) => a.r1Time - b.r1Time).slice(0, 30);
         const meInTop30 = me && !me.dnf && qualified.some(q => q.isPlayer);
-        if (meInTop30 || state.retired) {
-          liveRace.run1Finished = true;
-        } else {
-          const run2All = qualified.map(s => {
-            const r2 = simOneSkierRun(s, race.disc, 2, 'normal');
-            return { ...s, dnf: r2.dnf, totalTime: r2.dnf ? null : s.r1Time + r2.time };
-          });
+        if (meInTop30 || state.retired) liveRace.run1Finished = true;
+        else {
+          const run2All = qualified.map(s => { const r2 = simOneSkierRun(s, race.disc, 2, 'normal'); return { ...s, dnf: r2.dnf, totalTime: r2.dnf ? null : s.r1Time + r2.time }; });
           const outside = liveRace.doneRun1.filter(x => x.dnf || !qualified.some(q => q.id === x.id)).map(x => ({ ...x, dnf: true, totalTime: null }));
           commitRaceResults(race, [...run2All, ...outside]);
           liveRace.raceFinished = true;
@@ -1578,7 +1218,6 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
         liveRace.raceFinished = true;
       }
     }
-
 
     function simulateRestOfSeason() {
       liveRace = null;
@@ -1609,7 +1248,6 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
       const seasonLabel = getSeasonLabel(state.seasonYear);
       const cats = ['overall', ...getActiveDiscsForYear(state.seasonYear)];
       const won = [];
-
       cats.forEach(cat => {
         const table = buildStandingsList(cat);
         if (table.length && table[0].pts > 0) {
@@ -1627,7 +1265,6 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
           }
         }
       });
-
       if (!state.retired) {
         const ov = buildStandingsList('overall');
         const myIdx = ov.findIndex(x => x.isPlayer);
@@ -1636,56 +1273,27 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
           const idx = dt.findIndex(x => x.isPlayer);
           return (idx !== -1 && dt[idx].pts > 0) ? `${d}: ${idx + 1}.` : null;
         }).filter(Boolean).join(', ') || 'Bez bodova';
-
         state.player.seasonHistory.unshift({
-          season: seasonLabel,
-          age: state.player.age,
-          overallRank: myIdx !== -1 ? `${myIdx + 1}.` : '—',
-          overallPts: state.player.pts.overall,
-          discRanks,
-          wins: state.player.seasonWins.overall,
-          trophies: won.join(', ') || '—'
+          season: seasonLabel, age: state.player.age, overallRank: myIdx !== -1 ? `${myIdx + 1}.` : '—',
+          overallPts: state.player.pts.overall, discRanks, wins: state.player.seasonWins.overall, trophies: won.join(', ') || '—'
         });
       }
-
       state.pendingCalendarSetup = true;
-      saveState();
-      ui.mainTab = 'standings';
-      ui.standingsSub = 'overall';
-      render();
+      saveState(); ui.mainTab = 'standings'; ui.standingsSub = 'overall'; render();
     }
 
     function proceedToNextSeasonCalendar() {
       state.seasonYear += 1;
       if (!state.retired) {
         state.player.age += 1;
-        let tp = 0;
-        if (state.player.seasonStarts >= 5) {
-          if (state.player.age <= 22) tp = 6;
-          else if (state.player.age <= 26) tp = 4;
-          else if (state.player.age <= 30) tp = 2;
-          else if (state.player.age <= 33) tp = 1;
-        }
-        const calcTP = avg => {
-          if (avg < 70) return 6;
-          if (avg < 75) return 5;
-          if (avg < 80) return 4;
-          if (avg < 85) return 3;
-          if (avg < 90) return 2;
-          return 1;
-        };
+        const calcTP = avg => (avg < 70 ? 6 : avg < 75 ? 5 : avg < 80 ? 4 : avg < 85 ? 3 : avg < 90 ? 2 : 1);
         const pAvg = Math.round(ALL_DISCS.reduce((a, d) => a + (state.player[d] || 60), 0) / ALL_DISCS.length);
-        if (state.player.age <= 30) {
-          state.player.trainingPts += (state.player.seasonStarts >= 5 ? calcTP(pAvg) : 0);
-        } else {
+        if (state.player.age <= 30) state.player.trainingPts += (state.player.seasonStarts >= 5 ? calcTP(pAvg) : 0);
+        else {
           const drop = state.player.age <= 32 ? 3 : (state.player.age <= 34 ? 4 : 5);
-          for (let i = 0; i < drop; i++) {
-            const d = ALL_DISCS[Math.floor(Math.random() * ALL_DISCS.length)];
-            state.player[d] = Math.max(55, state.player[d] - 1);
-          }
+          for (let i = 0; i < drop; i++) { const d = ALL_DISCS[Math.floor(Math.random() * ALL_DISCS.length)]; state.player[d] = Math.max(55, state.player[d] - 1); }
         }
       }
-
       state.player.pts = { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 };
       state.player.seasonWins = { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 };
       state.player.seasonStarts = 0;
@@ -1701,54 +1309,29 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
         if (r.age <= 30) {
           const rAvg = Math.round(rPool.reduce((a, d) => a + r[d], 0) / rPool.length);
           const tp = calcRivalTP(rAvg);
-          for (let i = 0; i < tp; i++) {
-            const d = rPool[Math.floor(Math.random() * rPool.length)];
-            r[d] = Math.min(97, r[d] + 1);
-          }
+          for (let i = 0; i < tp; i++) { const d = rPool[Math.floor(Math.random() * rPool.length)]; r[d] = Math.min(97, r[d] + 1); }
         } else {
           const drop = r.age <= 32 ? 3 : (r.age <= 34 ? 4 : 5);
-          for (let i = 0; i < drop; i++) {
-            const d = rPool[Math.floor(Math.random() * rPool.length)];
-            r[d] = Math.max(55, r[d] - 1);
-          }
+          for (let i = 0; i < drop; i++) { const d = rPool[Math.floor(Math.random() * rPool.length)]; r[d] = Math.max(55, r[d] - 1); }
         }
         r.activeDiscs = pickRivalActiveDiscs(r);
-        if ((r.isHistorical && state.seasonYear > r.retireYear) || (!r.isHistorical && r.age >= 35 && Math.random() < 0.35)) {
-          r.retired = true;
-        }
+        if ((r.isHistorical && state.seasonYear > r.retireYear) || (!r.isHistorical && r.age >= 35 && Math.random() < 0.35)) r.retired = true;
         if (!r.retired) activeNames.add(r.name);
       });
-
       const retiredNow = state.rivals.filter(r => r.retired);
-      if (retiredNow.length) {
-        state.retiredRivals.push(...retiredNow);
-        state.rivals = state.rivals.filter(r => !r.retired);
-      }
-
+      if (retiredNow.length) { state.retiredRivals.push(...retiredNow); state.rivals = state.rivals.filter(r => !r.retired); }
       HISTORICAL_DB.forEach((h, idx) => {
-        if (h.d === state.seasonYear && !activeNames.has(h.name)) {
-          state.rivals.push(makeHistoricalRival(h, state.seasonYear, idx));
-          activeNames.add(h.name);
-        }
+        if (h.d === state.seasonYear && !activeNames.has(h.name)) { state.rivals.push(makeHistoricalRival(h, state.seasonYear, idx)); activeNames.add(h.name); }
       });
-
-      while (state.rivals.length < 95) {
-        state.rivals.push(createFillerRival(state.rivals.length, activeNames));
-      }
-
-      state.pendingCalendarSetup = false;
-      state.lastRaceId = null;
-      state.calendar = buildEraCalendar(state.seasonYear);
-      saveState();
-      ui.mainTab = 'calendar';
-      render();
+      while (state.rivals.length < 95) state.rivals.push(createFillerRival(state.rivals.length, activeNames));
+      state.pendingCalendarSetup = false; state.lastRaceId = null; state.calendar = buildEraCalendar(state.seasonYear);
+      saveState(); ui.mainTab = 'calendar'; render();
     }
 
     function retireCareer() {
       if (!confirm('Završiti karijeru i otići u mirovinu?')) return;
       addDiaryEntry('🏁 Završena aktivna igračka karijera.');
-      state.retired = true;
-      state.retiredAge = state.player.age;
+      state.retired = true; state.retiredAge = state.player.age;
       saveState(); ui.careerSub = 'wiki'; render();
     }
 
@@ -1756,20 +1339,16 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
       const isWcsl = cat.startsWith('wcsl_');
       const disc = isWcsl ? cat.replace('wcsl_', '') : cat;
       const list = [];
-      if (!state.retired) {
-        list.push({ id: 'player', name: state.player.name, flag: state.player.flag, isPlayer: true, pts: isWcsl ? (state.player.wcsl[disc] || 0) : (state.player.pts[disc] || 0), seasonWins: state.player.seasonWins[disc] || 0 });
-      }
+      if (!state.retired) list.push({ id: 'player', name: state.player.name, flag: state.player.flag, isPlayer: true, pts: isWcsl ? (state.player.wcsl[disc] || 0) : (state.player.pts[disc] || 0), seasonWins: state.player.seasonWins[disc] || 0 });
       state.rivals.forEach(r => {
         if (r.retired) return;
         list.push({ id: r.id, name: r.name, flag: r.flag, isPlayer: false, pts: isWcsl ? (r.wcsl[disc] || 0) : (r.pts[disc] || 0), seasonWins: r.seasonWins[disc] || 0 });
       });
-      list.sort((a, b) => b.pts - a.pts || b.seasonWins - a.seasonWins);
-      return list;
+      return list.sort((a, b) => b.pts - a.pts || b.seasonWins - a.seasonWins);
     }
 
     function openSkierProfile(idOrName) {
-      let person = idOrName === 'player' || idOrName === state.player.name
-        ? state.player
+      let person = idOrName === 'player' || idOrName === state.player.name ? state.player
         : state.rivals.find(r => r.id === idOrName || r.name === idOrName)
           || state.retiredRivals.find(r => r.id === idOrName || r.name === idOrName)
           || LEGENDS_HOF.find(l => l.name === idOrName);
@@ -1778,18 +1357,14 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
       const totW = ALL_DISCS.reduce((a, d) => a + (person.wins[d] || 0), 0);
       const totG = ALL_DISCS.reduce((a, d) => a + (person.globes[d] || 0), 0);
       document.getElementById('skierProfileBody').innerHTML = `
-        <div class="card-title">
-          <span>${person.flag} ${person.name}</span>
-          <button class="icon-btn" style="color:var(--text);border-color:var(--border)" onclick="closeSkierProfileModal()">✕</button>
-        </div>
+        <div class="card-title"><span>${person.flag} ${person.name}</span><button class="icon-btn" style="color:var(--text);border-color:var(--border)" onclick="closeSkierProfileModal()">✕</button></div>
         ${typeof person.SL === 'number' ? `<div class="pb-grid">${ALL_DISCS.map(d => `<div class="pb-box"><span>${d}</span><strong>${getEffectiveStat(person, d, isPlayer)}</strong></div>`).join('')}</div>` : ''}
         <div class="summary-grid">
           <div class="summary-box"><div class="s-label">🏆 Pobjede</div><div class="s-val">${totW}</div><div class="muted">${ALL_DISCS.map(d => `${d}:${person.wins[d] || 0}`).join(' • ')}</div></div>
           <div class="summary-box"><div class="s-label">🔮 Veliki / Mali globusi</div><div class="s-val">${person.globes.overall || 0} / ${totG}</div></div>
           <div class="summary-box"><div class="s-label">🏅 ZOI</div><div class="s-val">🥇${person.zoi.g} 🥈${person.zoi.s} 🥉${person.zoi.b}</div></div>
           <div class="summary-box"><div class="s-label">🌍 SP</div><div class="s-val">🥇${person.sp.g} 🥈${person.sp.s} 🥉${person.sp.b}</div></div>
-        </div>
-      `;
+        </div>`;
       document.getElementById('skierProfileModal').classList.remove('hidden');
     }
     function closeSkierProfileModal() { document.getElementById('skierProfileModal').classList.add('hidden'); }
@@ -1800,13 +1375,13 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
       document.getElementById('newCareerModal').classList.remove('hidden');
     }
     function closeNewCareerModal() { document.getElementById('newCareerModal').classList.add('hidden'); }
-
     function applySkierArchetype(type) {
       if (type === 'tech') { statSL.value = 72; statGS.value = 71; statSG.value = 58; statDH.value = 57; statAC.value = 66; }
       else if (type === 'speed') { statSL.value = 57; statGS.value = 59; statSG.value = 71; statDH.value = 72; statAC.value = 66; }
       else { statSL.value = 66; statGS.value = 66; statSG.value = 65; statDH.value = 65; statAC.value = 70; }
+      syncSliderLabels();
     }
-  function randomizeNameOnly() {
+    function randomizeNameOnly() {
       const code = document.getElementById('newSkierCountry').value;
       const c = RANDOM_NAMES.find(x => x.code === code) || RANDOM_NAMES[Math.floor(Math.random() * RANDOM_NAMES.length)];
       document.getElementById('newSkierName').value = `${c.first[Math.floor(Math.random() * c.first.length)]} ${c.last[Math.floor(Math.random() * c.last.length)]}`;
@@ -1816,40 +1391,29 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
       document.getElementById('newSkierCountry').value = c.code;
       randomizeNameOnly();
     }
-    function randomizeAgeOnly() {
-      document.getElementById('newSkierAge').value = 17 + Math.floor(Math.random() * 8);
-    }
+    function randomizeAgeOnly() { document.getElementById('newSkierAge').value = 17 + Math.floor(Math.random() * 8); }
     function syncSliderLabels() {
       ['SL', 'GS', 'SG', 'DH', 'AC'].forEach(d => {
-        const el = document.getElementById('stat' + d);
-        const lbl = document.getElementById('val' + d);
+        const el = document.getElementById('stat' + d), lbl = document.getElementById('val' + d);
         if (el && lbl) lbl.textContent = el.value + '/97';
       });
     }
     function randomizeNewSkier() {
-      randomizeCountryOnly();
-      randomizeAgeOnly();
-      statSL.value = 60 + Math.floor(Math.random() * 14);
-      statGS.value = 60 + Math.floor(Math.random() * 14);
-      statSG.value = 58 + Math.floor(Math.random() * 14);
-      statDH.value = 58 + Math.floor(Math.random() * 14);
-      statAC.value = 60 + Math.floor(Math.random() * 14);
-      syncSliderLabels();
+      randomizeCountryOnly(); randomizeAgeOnly();
+      statSL.value = 60 + Math.floor(Math.random() * 14); statGS.value = 60 + Math.floor(Math.random() * 14);
+      statSG.value = 58 + Math.floor(Math.random() * 14); statDH.value = 58 + Math.floor(Math.random() * 14);
+      statAC.value = 60 + Math.floor(Math.random() * 14); syncSliderLabels();
     }
     function createNewCareer() {
       const name = newSkierName.value.trim() || 'Ivan Kovačić';
       const c = RANDOM_NAMES.find(x => x.code === newSkierCountry.value) || RANDOM_NAMES[0];
       const startAge = Math.min(24, Math.max(17, Number(document.getElementById('newSkierAge').value) || 18));
       const stats = {
-        SL: Math.min(82, Math.max(55, Number(statSL.value) || 66)),
-        GS: Math.min(82, Math.max(55, Number(statGS.value) || 66)),
-        SG: Math.min(82, Math.max(55, Number(statSG.value) || 62)),
-        DH: Math.min(82, Math.max(55, Number(statDH.value) || 62)),
+        SL: Math.min(82, Math.max(55, Number(statSL.value) || 66)), GS: Math.min(82, Math.max(55, Number(statGS.value) || 66)),
+        SG: Math.min(82, Math.max(55, Number(statSG.value) || 62)), DH: Math.min(82, Math.max(55, Number(statDH.value) || 62)),
         AC: Math.min(82, Math.max(55, Number(statAC.value) || 65))
       };
-      liveRace = null;
-      state = createInitialState(name, c, stats);
-      state.player.age = startAge;
+      liveRace = null; state = createInitialState(name, c, stats); state.player.age = startAge;
       saveState(); closeNewCareerModal(); ui.mainTab = 'career'; ui.careerSub = 'overview'; render();
     }
 
@@ -1859,8 +1423,7 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
         <label style="display:flex;align-items:center;justify-content:space-between;padding:7px 6px;border-bottom:1px solid var(--border);font-size:13px">
           <span>${i + 1}. ${r.flag} <strong>${r.venue}</strong> (${r.disc}) ${r.major ? `<span class="badge badge-${r.major.toLowerCase()}">${r.major}</span>` : ''}</span>
           <input type="checkbox" class="cal-edit-cb" data-idx="${i}" checked ${r.major ? 'disabled' : ''} style="width:18px;height:18px" />
-        </label>
-      `).join('');
+        </label>`).join('');
       editCalendarModal.classList.remove('hidden');
     }
     function closeEditCalendarModal() { editCalendarModal.classList.add('hidden'); }
@@ -1868,8 +1431,7 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
       const kept = [];
       document.querySelectorAll('.cal-edit-cb').forEach(cb => { if (cb.checked) kept.push(state.calendar[Number(cb.dataset.idx)]); });
       if (kept.length < 5) { alert('Mora ostati barem 5 utrka!'); return; }
-      state.calendar = kept.map((r, i) => ({ ...r, id: i + 1 }));
-      saveState(); closeEditCalendarModal(); render();
+      state.calendar = kept.map((r, i) => ({ ...r, id: i + 1 })); saveState(); closeEditCalendarModal(); render();
     }
 
     function renderHeader() {
@@ -1892,34 +1454,22 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
       if (ui.careerSub === 'hof') return subTabs + renderHofView();
       if (ui.careerSub === 'skiers') return subTabs + renderAllSkiersView();
 
-      const p = state.player;
-      const sp = getSponsorObj(p.sponsor);
+      const p = state.player, sp = getSponsorObj(p.sponsor);
       const totW = ALL_DISCS.reduce((a, d) => a + (p.wins[d] || 0), 0);
       const totG = ALL_DISCS.reduce((a, d) => a + (p.globes[d] || 0), 0);
-      const acLive = isAcActive(state.seasonYear);
-      const hasMore = state.calendar.some(r => !r.done);
+      const acLive = isAcActive(state.seasonYear), hasMore = state.calendar.some(r => !r.done);
 
       return subTabs + `
         <div class="card">
-          <div class="card-title">
-            <span>${p.flag} ${p.name}</span>
-            <span class="badge badge-era">${acLive ? 'AC AKTIVNA' : 'AC UGAŠENA'}</span>
-          </div>
+          <div class="card-title"><span>${p.flag} ${p.name}</span><span class="badge badge-era">${acLive ? 'AC AKTIVNA' : 'AC UGAŠENA'}</span></div>
           ${!state.retired && p.trainingPts > 0 ? `<div class="tp-banner">💪 Imaš <strong>${p.trainingPts}</strong> bodova za trening! Klikni <strong>+1</strong> pored discipline:</div>` : ''}
           ${ALL_DISCS.map(d => {
-            const base = p[d] || 60;
-            const bonus = sp ? (sp.bonus[d] || 0) : 0;
+            const base = p[d] || 60, bonus = sp ? (sp.bonus[d] || 0) : 0;
             const plus = (!state.retired && p.trainingPts > 0) ? `<button class="plus-btn" onclick="spendTrainingPoint('${d}')">+1</button>` : '';
             return `<div class="stat-row"><div class="stat-header"><span>${d} — ${DISC_NAMES[d]}</span><span>${base + bonus}${bonus > 0 ? ` <span style="color:#10b981">(${base}+${bonus})</span>` : ''}${plus}</span></div><div class="bar-bg"><div class="bar-fill" style="width:${Math.min(100, base + bonus)}%"></div></div></div>`;
           }).join('')}
           <div class="pb-grid">${ALL_DISCS.map(d => `<div class="pb-box"><span>${d}</span><strong>${p.careerBest[d] ? p.careerBest[d] + '.' : '—'}</strong></div>`).join('')}</div>
-          ${!state.retired ? `
-            <div class="disc-grid">
-              ${ALL_DISCS.map(d => {
-                const disabled = d === 'AC' && !acLive;
-                return `<div class="disc-toggle ${p.active[d] && !disabled ? 'on' : ''} ${disabled ? 'disabled' : ''}" onclick="toggleDiscipline('${d}')"><span class="d-code">${d}</span><span class="d-state">${disabled ? 'OFF' : (p.active[d] ? 'DA' : 'NE')}</span></div>`;
-              }).join('')}
-            </div>` : ''}
+          ${!state.retired ? `<div class="disc-grid">${ALL_DISCS.map(d => { const disabled = d === 'AC' && !acLive; return `<div class="disc-toggle ${p.active[d] && !disabled ? 'on' : ''} ${disabled ? 'disabled' : ''}" onclick="toggleDiscipline('${d}')"><span class="d-code">${d}</span><span class="d-state">${disabled ? 'OFF' : (p.active[d] ? 'DA' : 'NE')}</span></div>`; }).join('')}</div>` : ''}
           <div class="summary-grid">
             <div class="summary-box"><div class="s-label">🏆 Pobjede / Postolja</div><div class="s-val">${totW} / ${p.podiums.p1 + p.podiums.p2 + p.podiums.p3}</div></div>
             <div class="summary-box"><div class="s-label">🔮 Veliki / Mali globusi</div><div class="s-val">${p.globes.overall} / ${totG}</div></div>
@@ -1937,59 +1487,33 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
             ? `<button class="btn btn-warning" onclick="simulateRestOfSeason()">⏩ Simuliraj kraj sezone</button>`
             : `<button class="btn btn-success" onclick="finishSeasonAndShowStandings()">🎉 Završi sezonu</button>`}
         </div>
-        ${!state.retired ? `<div class="card"><button class="btn btn-danger" onclick="retireCareer()">🏁 Odlazak u mirovinu</button></div>` : ''}
-      `;
+        ${!state.retired ? `<div class="card"><button class="btn btn-danger" onclick="retireCareer()">🏁 Odlazak u mirovinu</button></div>` : ''}`;
     }
 
-     function renderWikiView() {
+    function renderWikiView() {
       const p = state.player;
-      const totW = p.wins.overall || 0;
+      const totW = ALL_DISCS.reduce((a, d) => a + (p.wins[d] || 0), 0);
       const totPod = (p.podiums.p1 || 0) + (p.podiums.p2 || 0) + (p.podiums.p3 || 0);
       const winPct = p.racesStarts > 0 ? ((totW / p.racesStarts) * 100).toFixed(1) : '0.0';
       const podPct = p.racesStarts > 0 ? ((totPod / p.racesStarts) * 100).toFixed(1) : '0.0';
-
-      // Automatski izračun specijalnosti
       const techAvg = ((p.SL || 60) + (p.GS || 60)) / 2;
       const speedAvg = ((p.SG || 60) + (p.DH || 60)) / 2;
-      const specialty = Math.abs(techAvg - speedAvg) < 5
-        ? 'All-rounder'
-        : (techAvg > speedAvg ? 'Tehničar (SL, GS)' : 'Brzinac (DH, SG)');
-
-      // Mali globusi po disciplinama
-      const smallGlobesList = ALL_DISCS
-        .filter(d => (p.smallGlobes?.[d] || 0) > 0)
-        .map(d => `${d}: <strong>${p.smallGlobes[d]}×</strong>`)
-        .join(' · ');
-
-      // Godine karijere
-      const startYear = 2007;
-      const endYear = state.seasonYear;
-      const activeYears = `${startYear}. – ${state.retired ? endYear + '.' : 'danas'}`;
-
-      // Najbolja sezona po bodovima
-      const history = Array.isArray(p.history) ? p.history : [];
+      const specialty = Math.abs(techAvg - speedAvg) < 5 ? 'All-rounder' : (techAvg > speedAvg ? 'Tehničar (SL, GS)' : 'Brzinac (DH, SG)');
+      const smallGlobesList = ALL_DISCS.filter(d => (p.globes?.[d] || 0) > 0).map(d => `${d}: <strong>${p.globes[d]}×</strong>`).join(' · ');
+      const activeYears = `2007. – ${state.retired ? state.seasonYear + '.' : 'danas'}`;
+      const history = Array.isArray(p.seasonHistory) ? p.seasonHistory : [];
       let bestSeason = null;
-      history.forEach(s => {
-        if (!bestSeason || (s.pts || 0) > (bestSeason.pts || 0)) bestSeason = s;
-      });
+      history.forEach(s => { if (!bestSeason || (s.overallPts || 0) > (bestSeason.overallPts || 0)) bestSeason = s; });
 
       return `
         <div class="card">
-          <div class="card-title">
-            <span>📖 Wikipedia — ${p.name}</span>
-            <span class="badge">${activeYears}</span>
-          </div>
-
+          <div class="card-title"><span>📖 Wikipedia — ${p.name}</span><span class="badge">${activeYears}</span></div>
           <p class="wiki-p">
             <strong>${p.name}</strong> (${p.flag} ${p.countryName}) je ${state.retired ? 'bivši ' : ''}alpski skijaš koji se natječe u Svjetskom kupu.
             U dosadašnjoj karijeri ostvario je <strong>${totW} pobjeda</strong> (${winPct}%) i <strong>${totPod} postolja</strong> (${podPct}%) u <strong>${p.racesStarts}</strong> nastupa.${state.retired ? ` Aktivnu karijeru završio je u dobi od <strong>${state.retiredAge || p.age} godina</strong>.` : ''}
           </p>
-
-          <!-- Infobox u stilu Wikipedije -->
           <div style="border:1px solid var(--border);border-radius:10px;padding:12px;margin:12px 0;background:rgba(255,255,255,0.03)">
-            <div style="text-align:center;font-weight:800;font-size:15px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border)">
-              ${p.flag} ${p.name}
-            </div>
+            <div style="text-align:center;font-weight:800;font-size:15px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border)">${p.flag} ${p.name}</div>
             <table style="width:100%;font-size:13px;border-collapse:collapse">
               <tbody>
                 <tr><td class="muted" style="padding:3px 0">Država</td><td class="num"><strong>${p.flag} ${p.countryName}</strong></td></tr>
@@ -1998,128 +1522,65 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
                 <tr><td class="muted" style="padding:3px 0">Nastupi</td><td class="num">${p.racesStarts}</td></tr>
                 <tr><td class="muted" style="padding:3px 0">Pobjede</td><td class="num"><strong>${totW}</strong> (${winPct}%)</td></tr>
                 <tr><td class="muted" style="padding:3px 0">Postolja</td><td class="num"><strong>${totPod}</strong> (🥇${p.podiums.p1 || 0} 🥈${p.podiums.p2 || 0} 🥉${p.podiums.p3 || 0})</td></tr>
-                <tr><td class="muted" style="padding:3px 0">Veliki globus</td><td class="num"><strong>${p.bigGlobes || 0}×</strong></td></tr>
+                <tr><td class="muted" style="padding:3px 0">Veliki globus</td><td class="num"><strong>${p.globes.overall || 0}×</strong></td></tr>
                 <tr><td class="muted" style="padding:3px 0">Mali globusi</td><td class="num">${smallGlobesList || '—'}</td></tr>
                 <tr><td class="muted" style="padding:3px 0">ZOI medalje</td><td class="num">🥇${p.zoi?.g || 0} 🥈${p.zoi?.s || 0} 🥉${p.zoi?.b || 0}</td></tr>
                 <tr><td class="muted" style="padding:3px 0">SP medalje</td><td class="num">🥇${p.sp?.g || 0} 🥈${p.sp?.s || 0} 🥉${p.sp?.b || 0}</td></tr>
               </tbody>
             </table>
           </div>
-
-          <!-- Pobjede po disciplinama -->
           <div style="font-weight:700;margin:12px 0 6px">🏆 Pobjede po disciplinama</div>
           <table style="width:100%;font-size:13px;text-align:center">
-            <thead>
-              <tr><th>Uk.</th><th>SL</th><th>GS</th><th>SG</th><th>DH</th><th>AC</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>${totW}</strong></td>
-                <td>${p.wins.SL || 0}</td>
-                <td>${p.wins.GS || 0}</td>
-                <td>${p.wins.SG || 0}</td>
-                <td>${p.wins.DH || 0}</td>
-                <td>${p.wins.AC || 0}</td>
-              </tr>
-            </tbody>
+            <thead><tr><th>Uk.</th><th>SL</th><th>GS</th><th>SG</th><th>DH</th><th>AC</th></tr></thead>
+            <tbody><tr><td><strong>${totW}</strong></td><td>${p.wins.SL || 0}</td><td>${p.wins.GS || 0}</td><td>${p.wins.SG || 0}</td><td>${p.wins.DH || 0}</td><td>${p.wins.AC || 0}</td></tr></tbody>
           </table>
-
-          <!-- Rekordi i prekretnice -->
           ${bestSeason ? `
             <div style="font-weight:700;margin:14px 0 6px">⭐ Rekordi i prekretnice</div>
             <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.6">
-              <li><strong>Najbolja sezona (bodovi):</strong> ${bestSeason.pts} bod. (${bestSeason.season})</li>
-              <li><strong>Ukupno osvojenih bodova:</strong> ${history.reduce((a, s) => a + (s.pts || 0), 0)}</li>
+              <li><strong>Najbolja sezona (bodovi):</strong> ${bestSeason.overallPts} bod. (${bestSeason.season})</li>
+              <li><strong>Ukupno osvojenih bodova:</strong> ${history.reduce((a, s) => a + (s.overallPts || 0), 0)}</li>
               <li><strong>Najveći broj pobjeda u sezoni:</strong> ${Math.max(0, ...history.map(s => s.wins || 0))}</li>
-            </ul>
-          ` : ''}
-
-          <!-- Kronologija sezona -->
+            </ul>` : ''}
           <div style="font-weight:700;margin:14px 0 6px">📅 Kronologija sezona</div>
-          ${history.length === 0
-            ? `<div class="muted" style="font-size:13px">Sezonska kronologija upisuje se po završetku svake sezone.</div>`
-            : `<table style="width:100%;font-size:12px">
-                <thead>
-                  <tr><th>Sezona</th><th class="num">Uk.</th><th class="num">Bod.</th><th class="num">Pobj.</th></tr>
-                </thead>
-                <tbody>
-                  ${history.map(s => `
-                    <tr>
-                      <td>${s.season}</td>
-                      <td class="num">${s.rank ? s.rank + '.' : '—'}</td>
-                      <td class="num"><strong>${s.pts ?? 0}</strong></td>
-                      <td class="num">${s.wins ?? 0}</td>
-                    </tr>
-                  `).join('')}
-                </tbody>
-              </table>`
-          }
-
-          <!-- Dnevnik karijere -->
+          ${history.length === 0 ? `<div class="muted" style="font-size:13px">Sezonska kronologija upisuje se po završetku svake sezone.</div>` : `
+            <table style="width:100%;font-size:12px">
+              <thead><tr><th>Sezona</th><th class="num">Uk.</th><th class="num">Bod.</th><th class="num">Pobj.</th></tr></thead>
+              <tbody>${history.map(s => `<tr><td>${s.season}</td><td class="num">${s.overallRank || '—'}</td><td class="num"><strong>${s.overallPts ?? 0}</strong></td><td class="num">${s.wins ?? 0}</td></tr>`).join('')}</tbody>
+            </table>`}
           <div style="font-weight:700;margin:14px 0 6px">📜 Dnevnik karijere</div>
-          ${(p.log && p.log.length)
-            ? `<div style="font-size:13px;line-height:1.6">${p.log.map(item => `<div>${item}</div>`).join('')}</div>`
-            : `<div class="muted" style="font-size:13px">Još nema zabilježenih događaja.</div>`
-          }
-        </div>
-      `;
+          ${(p.diary && p.diary.length) ? `<div style="font-size:13px;line-height:1.6">${p.diary.map(item => `<div><strong>${item.season} (${item.age} god.):</strong> ${item.text}</div>`).join('')}</div>` : `<div class="muted" style="font-size:13px">Još nema zabilježenih događaja.</div>`}
+        </div>`;
     }
 
     function renderHofView() {
       const cats = [
-        { id: 'wins_all', label: '🏆 Ukupne pobjede', unit: 'pobjeda' },
-        { id: 'wins_SL', label: 'SL pobj.', unit: 'pobjeda' },
-        { id: 'wins_GS', label: 'GS pobj.', unit: 'pobjeda' },
-        { id: 'wins_SG', label: 'SG pobj.', unit: 'pobjeda' },
-        { id: 'wins_DH', label: 'DH pobj.', unit: 'pobjeda' },
-        { id: 'wins_AC', label: 'AC pobj.', unit: 'pobjeda' },
-        { id: 'globes_overall', label: '🔮 Veliki globusi', unit: 'globusa' },
-        { id: 'globes_small', label: '💎 Mali globusi (uk.)', unit: 'globusa' },
-        { id: 'globes_SL', label: '💎 SL globusi', unit: 'globusa' },
-        { id: 'globes_GS', label: '💎 GS globusi', unit: 'globusa' },
-        { id: 'globes_SG', label: '💎 SG globusi', unit: 'globusa' },
-        { id: 'globes_DH', label: '💎 DH globusi', unit: 'globusa' },
-        { id: 'globes_AC', label: '💎 AC globusi', unit: 'globusa' },
-        { id: 'medals_zoi', label: '🏅 ZOI medalje', unit: 'medalja' },
-        { id: 'medals_sp', label: '🌍 SP medalje', unit: 'medalja' },
-        { id: 'nations', label: '🏳️ Kup nacija', unit: 'bod.' }
+        { id: 'wins_all', label: '🏆 Ukupne pobjede', unit: 'pobjeda' }, { id: 'wins_SL', label: 'SL pobj.', unit: 'pobjeda' },
+        { id: 'wins_GS', label: 'GS pobj.', unit: 'pobjeda' }, { id: 'wins_SG', label: 'SG pobj.', unit: 'pobjeda' },
+        { id: 'wins_DH', label: 'DH pobj.', unit: 'pobjeda' }, { id: 'wins_AC', label: 'AC pobj.', unit: 'pobjeda' },
+        { id: 'globes_overall', label: '🔮 Veliki globusi', unit: 'globusa' }, { id: 'globes_small', label: '💎 Mali globusi (uk.)', unit: 'globusa' },
+        { id: 'globes_SL', label: '💎 SL globusi', unit: 'globusa' }, { id: 'globes_GS', label: '💎 GS globusi', unit: 'globusa' },
+        { id: 'globes_SG', label: '💎 SG globusi', unit: 'globusa' }, { id: 'globes_DH', label: '💎 DH globusi', unit: 'globusa' },
+        { id: 'globes_AC', label: '💎 AC globusi', unit: 'globusa' }, { id: 'medals_zoi', label: '🏅 ZOI medalje', unit: 'medalja' },
+        { id: 'medals_sp', label: '🌍 SP medalje', unit: 'medalja' }, { id: 'nations', label: '🏳️ Kup nacija', unit: 'bod.' }
       ];
-
       const activeCat = cats.find(c => c.id === ui.hofCat) || cats[0];
-
-      // Poseban prikaz: Kup nacija (zbroj bodova po državi u trenutnoj sezoni)
       if (ui.hofCat === 'nations') {
         const natMap = {};
-        const addPts = (flag, pts) => {
-          if (!flag || !pts) return;
-          natMap[flag] = (natMap[flag] || 0) + pts;
-        };
+        const addPts = (flag, pts) => { if (flag && pts) natMap[flag] = (natMap[flag] || 0) + pts; };
         addPts(state.player.flag, state.player.pts?.overall || 0);
         state.rivals.forEach(r => addPts(r.flag, r.pts?.overall || 0));
-
-        const sortedNat = Object.entries(natMap)
-          .map(([flag, val]) => ({ flag, val }))
-          .sort((a, b) => b.val - a.val);
-
+        const sortedNat = Object.entries(natMap).map(([flag, val]) => ({ flag, val })).sort((a, b) => b.val - a.val);
         const myNatIdx = sortedNat.findIndex(n => n.flag === state.player.flag);
-        const myNatPts = natMap[state.player.flag] || 0;
-        const meBanner = `🏳️ Tvoja nacija: ${myNatIdx !== -1 ? `${myNatIdx + 1}. mjesto` : 'Bez bodova'} • ${state.player.flag} • ${myNatPts} bod.`;
-
         return `
           <div class="card">
             <div class="card-title"><span>🏛️ Hall of Fame</span></div>
             <div class="hof-grid">${cats.map(c => `<button class="hof-btn ${ui.hofCat === c.id ? 'active' : ''}" onclick="setHofCat('${c.id}')">${c.label}</button>`).join('')}</div>
-            <div class="me-banner">${meBanner}</div>
+            <div class="me-banner">🏳️ Tvoja nacija: ${myNatIdx !== -1 ? `${myNatIdx + 1}. mjesto` : 'Bez bodova'} • ${state.player.flag} • ${natMap[state.player.flag] || 0} bod.</div>
             <table><thead><tr><th>#</th><th>Država</th><th class="num">${activeCat.unit}</th></tr></thead>
             <tbody>${sortedNat.length ? sortedNat.map((n, i) => `<tr class="${n.flag === state.player.flag ? 'me-row' : ''}"><td>${i + 1}.</td><td>${n.flag}</td><td class="num"><strong>${n.val}</strong></td></tr>`).join('') : `<tr><td colspan="3" class="muted">Još nema osvojenih bodova ove sezone.</td></tr>`}</tbody></table>
           </div>`;
       }
-
-      const all = [
-        { id: 'player', name: state.player.name, flag: state.player.flag, isPlayer: true, wins: state.player.wins, globes: state.player.globes, zoi: state.player.zoi, sp: state.player.sp },
-        ...state.rivals, ...state.retiredRivals, ...LEGENDS_HOF
-      ];
-
+      const all = [{ id: 'player', name: state.player.name, flag: state.player.flag, isPlayer: true, wins: state.player.wins, globes: state.player.globes, zoi: state.player.zoi, sp: state.player.sp }, ...state.rivals, ...state.retiredRivals, ...LEGENDS_HOF];
       const getVal = p => {
         if (ui.hofCat === 'wins_all') return ALL_DISCS.reduce((a, d) => a + (p.wins?.[d] || 0), 0);
         if (ui.hofCat.startsWith('wins_')) return p.wins?.[ui.hofCat.replace('wins_', '')] || 0;
@@ -2129,42 +1590,26 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
         if (ui.hofCat === 'medals_sp') { const m = p.sp || { g: 0, s: 0, b: 0 }; return (m.g || 0) + (m.s || 0) + (m.b || 0); }
         return p.globes?.[ui.hofCat.replace('globes_', '')] || 0;
       };
-
       const isMedalCat = ui.hofCat === 'medals_zoi' || ui.hofCat === 'medals_sp';
-      const sorted = all.map(p => ({ ...p, val: getVal(p) }))
-        .filter(p => p.val > 0)
-        .sort((a, b) => {
-          if (isMedalCat) {
-            const key = ui.hofCat === 'medals_zoi' ? 'zoi' : 'sp';
-            const ma = a[key] || { g: 0, s: 0, b: 0 };
-            const mb = b[key] || { g: 0, s: 0, b: 0 };
-            if ((mb.g || 0) !== (ma.g || 0)) return (mb.g || 0) - (ma.g || 0);
-            if ((mb.s || 0) !== (ma.s || 0)) return (mb.s || 0) - (ma.s || 0);
-            return (mb.b || 0) - (ma.b || 0);
-          }
-          return b.val - a.val;
-        });
-
-      const formatVal = p => {
-        if (!isMedalCat) return p.val;
-        const m = (ui.hofCat === 'medals_zoi' ? p.zoi : p.sp) || { g: 0, s: 0, b: 0 };
-        return `🥇${m.g || 0} 🥈${m.s || 0} 🥉${m.b || 0} (${p.val})`;
-      };
-
-      const meIdx = sorted.findIndex(p => p.isPlayer);
-      const meObj = all.find(p => p.isPlayer);
-      const meBanner = `⛷️ ${meIdx !== -1 ? `${meIdx + 1}. mjesto` : 'Bez učinka'} • ${meObj.flag} ${meObj.name} • ${formatVal({ ...meObj, val: getVal(meObj) })} ${isMedalCat ? '' : activeCat.unit}`;
-
+      const sorted = all.map(p => ({ ...p, val: getVal(p) })).filter(p => p.val > 0).sort((a, b) => {
+        if (isMedalCat) {
+          const key = ui.hofCat === 'medals_zoi' ? 'zoi' : 'sp';
+          const ma = a[key] || { g: 0, s: 0, b: 0 }, mb = b[key] || { g: 0, s: 0, b: 0 };
+          return (mb.g - ma.g) || (mb.s - ma.s) || (mb.b - ma.b);
+        }
+        return b.val - a.val;
+      });
+      const formatVal = p => { if (!isMedalCat) return p.val; const m = (ui.hofCat === 'medals_zoi' ? p.zoi : p.sp) || { g: 0, s: 0, b: 0 }; return `🥇${m.g || 0} 🥈${m.s || 0} 🥉${m.b || 0} (${p.val})`; };
+      const meIdx = sorted.findIndex(p => p.isPlayer), meObj = all.find(p => p.isPlayer);
       return `
         <div class="card">
           <div class="card-title"><span>🏛️ Hall of Fame</span></div>
           <div class="hof-grid">${cats.map(c => `<button class="hof-btn ${ui.hofCat === c.id ? 'active' : ''}" onclick="setHofCat('${c.id}')">${c.label}</button>`).join('')}</div>
-          <div class="me-banner">${meBanner}</div>
+          <div class="me-banner">⛷️ ${meIdx !== -1 ? `${meIdx + 1}. mjesto` : 'Bez učinka'} • ${meObj.flag} ${meObj.name} • ${formatVal({ ...meObj, val: getVal(meObj) })} ${isMedalCat ? '' : activeCat.unit}</div>
           <table><thead><tr><th>#</th><th>Skijaš</th><th class="num">${activeCat.unit}</th></tr></thead>
           <tbody>${sorted.slice(0, 40).map((s, i) => `<tr class="clickable-row ${s.isPlayer ? 'me-row' : ''}" onclick="openSkierProfile('${(s.id || s.name).replace(/'/g, "\\'")}')"><td>${i + 1}.</td><td>${s.flag} ${s.name}</td><td class="num"><strong>${formatVal(s)}</strong></td></tr>`).join('')}</tbody></table>
         </div>`;
     }
-
 
     function renderAllSkiersView() {
       const rows = [{ id: 'player', ...state.player, isPlayer: true }, ...state.rivals.filter(r => !r.retired)];
@@ -2185,18 +1630,11 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
         const arr = liveRace.run === 1 ? liveRace.doneRun1 : liveRace.doneRun2;
         const leader = arr.filter(x => !x.dnf).sort((a, b) => a.totalTime - b.totalTime)[0];
         const sortedSoFar = [...arr.filter(x => !x.dnf).sort((a, b) => a.totalTime - b.totalTime), ...arr.filter(x => x.dnf)];
-
-        const myLiveIdx = sortedSoFar.findIndex(x => x.isPlayer);
-        const myLiveRow = myLiveIdx !== -1 ? sortedSoFar[myLiveIdx] : null;
-        const myLiveBanner = myLiveRow
-          ? `<div class="me-banner">⛷️ Trenutno: <strong>${myLiveRow.dnf ? 'DNF' : `${myLiveIdx + 1}. mjesto`}</strong> • ${myLiveRow.flag} ${myLiveRow.name} • ${myLiveRow.dnf ? 'DNF' : (leader && myLiveRow.totalTime === leader.totalTime ? formatRaceTime(myLiveRow.totalTime) : '+' + (myLiveRow.totalTime - leader.totalTime).toFixed(2))}</div>`
-          : '';
-
+        const myLiveIdx = sortedSoFar.findIndex(x => x.isPlayer), myLiveRow = myLiveIdx !== -1 ? sortedSoFar[myLiveIdx] : null;
+        const myLiveBanner = myLiveRow ? `<div class="me-banner">⛷️ Trenutno: <strong>${myLiveRow.dnf ? 'DNF' : `${myLiveIdx + 1}. mjesto`}</strong> • ${myLiveRow.flag} ${myLiveRow.name} • ${myLiveRow.dnf ? 'DNF' : (leader && myLiveRow.totalTime === leader.totalTime ? formatRaceTime(myLiveRow.totalTime) : '+' + (myLiveRow.totalTime - leader.totalTime).toFixed(2))}</div>` : '';
         let splitHtml = '';
         if (liveRace.lastPlayerSplits && !liveRace.lastPlayerSplits.dnf && leader) {
-          const sp = liveRace.lastPlayerSplits.splits;
-          const myTotal = liveRace.lastPlayerSplits.time;
-          const lTime = liveRace.run === 1 ? leader.r1Time : (leader.r2Time || myTotal);
+          const sp = liveRace.lastPlayerSplits.splits, myTotal = liveRace.lastPlayerSplits.time, lTime = liveRace.run === 1 ? leader.r1Time : (leader.r2Time || myTotal);
           splitHtml = `<div class="split-box">
             <div class="split-item"><span class="sp-label">Sektor 1</span><strong>${sp[0].toFixed(2)}</strong></div>
             <div class="split-item"><span class="sp-label">Sektor 2</span><strong>${sp[1].toFixed(2)}</strong></div>
@@ -2204,87 +1642,38 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
             <div class="split-item"><span class="sp-label">Cilj</span><strong class="${myTotal <= lTime ? 'split-green' : 'split-red'}">${formatRaceTime(myTotal)}</strong></div>
           </div>`;
         }
-       let controls = '';
         const { yellowId, redId } = getLeaderIds(race.disc);
         const bibIcon = id => (id === redId ? '🔴 ' : '') + (id === yellowId ? '🟡 ' : '');
-        const startGapTxt = (liveRace.run === 2 && curSkier && leader)
-          ? (() => {
-             const diff = Number(curSkier.r1Time.toFixed(2)) - Number(leader.r1Time.toFixed(2));
-              return diff <= 0
-                ? `<div class="muted" style="color:#34d399;font-weight:800;margin-top:4px">🟢 Prednost iz 1. vožnje na startu: ${diff.toFixed(2)} s (vs ${leader.name})</div>`
-                : `<div class="muted" style="margin-top:4px">⏱️ Zaostatak iz 1. vožnje: +${diff.toFixed(2)} s (vs ${leader.name})</div>`;
-            })()
-          : '';
+        const startGapTxt = (liveRace.run === 2 && curSkier && leader) ? (() => {
+          const diff = Number(curSkier.r1Time.toFixed(2)) - Number(leader.r1Time.toFixed(2));
+          return diff <= 0 ? `<div class="muted" style="color:#34d399;font-weight:800;margin-top:4px">🟢 Prednost iz 1. vožnje na startu: ${diff.toFixed(2)} s (vs ${leader.name})</div>` : `<div class="muted" style="margin-top:4px">⏱️ Zaostatak iz 1. vožnje: +${diff.toFixed(2)} s (vs ${leader.name})</div>`;
+        })() : '';
 
-        if (liveRace.raceFinished) {
-          controls = `<button class="btn" onclick="liveRace=null;render();">➡️ Sljedeća utrka</button>`;
-        } else if (liveRace.run1Finished) {
-          const btnTxt = race.disc === 'AC' ? '🏁 Pokreni 2. vožnju (Slalom)' : '🏁 Pokreni 2. vožnju (Top 30 obrnuto)';
-          controls = `<button class="btn btn-success" onclick="startRun2()">${btnTxt}</button>`;
-        } else if (isMyTurn) {
-          const turnTitle = liveRace.run === 2
-            ? `${curSkier.flag} ${curSkier.name} — ${curSkier.r1Rank}. iz 1. vožnje`
-            : `${curSkier.flag} ${curSkier.name}, #${curSkier.bib}`;
-          controls = `
-            <div class="me-banner" style="margin-bottom:8px">🎿 <strong>Ti si na startu!</strong> (${turnTitle})${startGapTxt}</div>
-            <div class="btn-row-3">
-              <button class="btn btn-danger" style="padding:11px 4px;font-size:13px" onclick="stepLiveSkier('risk')">🔥 Max rizik</button>
-              <button class="btn btn-success" style="padding:11px 4px;font-size:13px" onclick="stepLiveSkier('safe')">🛡️ Sigurno</button>
-              <button class="btn" style="padding:11px 4px;font-size:13px" onclick="stepLiveSkier('normal')">⚖️ Normalno</button>
-            </div>`;
-       } else if (curSkier) {
-          const nextTitle = liveRace.run === 2
-            ? `${bibIcon(curSkier.id)}${curSkier.flag} ${curSkier.name} — ${curSkier.r1Rank}. iz 1. vožnje`
-            : `#${curSkier.bib} ${bibIcon(curSkier.id)}${curSkier.flag} ${curSkier.name}`;
-          controls = `
-            <div class="workload-banner">Sljedeći na startu: <strong>${nextTitle}</strong>${liveRace.weather ? `<br><span class="muted">${liveRace.weather.label}</span>` : ''}${startGapTxt}</div>
-            <div class="btn-row">
-              <button class="btn btn-secondary" onclick="stepLiveSkier('normal')">⏭️ Sljedeći skijaš</button>
-              ${playerAhead
-                ? `<button class="btn btn-warning" onclick="simUntilPlayer()">⏩ Do mog starta</button>`
-                : `<button class="btn btn-success" onclick="simToEndOfRun()">🏁 Do kraja utrke</button>`}
-            </div>`;
-        }
+        let controls = '';
+        if (liveRace.raceFinished) controls = `<button class="btn" onclick="liveRace=null;render();">➡️ Sljedeća utrka</button>`;
+        else if (liveRace.run1Finished) controls = `<button class="btn btn-success" onclick="startRun2()">${race.disc === 'AC' ? '🏁 Pokreni 2. vožnju (Slalom)' : '🏁 Pokreni 2. vožnju (Top 30 obrnuto)'}</button>`;
+        else if (isMyTurn) controls = `<div class="me-banner" style="margin-bottom:8px">🎿 <strong>Ti si na startu!</strong> (${liveRace.run === 2 ? `${curSkier.flag} ${curSkier.name} — ${curSkier.r1Rank}. iz 1. vožnje` : `${curSkier.flag} ${curSkier.name}, #${curSkier.bib}`})${startGapTxt}</div><div class="btn-row-3"><button class="btn btn-danger" style="padding:11px 4px;font-size:13px" onclick="stepLiveSkier('risk')">🔥 Max rizik</button><button class="btn btn-success" style="padding:11px 4px;font-size:13px" onclick="stepLiveSkier('safe')">🛡️ Sigurno</button><button class="btn" style="padding:11px 4px;font-size:13px" onclick="stepLiveSkier('normal')">⚖️ Normalno</button></div>`;
+        else if (curSkier) controls = `<div class="workload-banner">Sljedeći na startu: <strong>${liveRace.run === 2 ? `${bibIcon(curSkier.id)}${curSkier.flag} ${curSkier.name} — ${curSkier.r1Rank}. iz 1. vožnje` : `#${curSkier.bib} ${bibIcon(curSkier.id)}${curSkier.flag} ${curSkier.name}`}</strong>${liveRace.weather ? `<br><span class="muted">${liveRace.weather.label}</span>` : ''}${startGapTxt}</div><div class="btn-row"><button class="btn btn-secondary" onclick="stepLiveSkier('normal')">⏭️ Sljedeći skijaš</button>${playerAhead ? `<button class="btn btn-warning" onclick="simUntilPlayer()">⏩ Do mog starta</button>` : `<button class="btn btn-success" onclick="simToEndOfRun()">🏁 Do kraja utrke</button>`}</div>`;
 
         return `
           <div class="card">
-            <div class="card-title">
-              <span>${race.flag} ${race.venue} — <span class="badge">${DISC_NAMES[race.disc]}</span></span>
-              <span class="badge badge-era">${liveRace.raceIndex + 1}/${state.calendar.length} • ${liveRace.twoRun ? `${liveRace.run}. vožnja` : '1 vožnja'}</span>
-            </div>
+            <div class="card-title"><span>${race.flag} ${race.venue} — <span class="badge">${DISC_NAMES[race.disc]}</span></span><span class="badge badge-era">${liveRace.raceIndex + 1}/${state.calendar.length} • ${liveRace.twoRun ? `${liveRace.run}. vožnja` : '1 vožnja'}</span></div>
             ${controls}
             ${liveRace.lastPlayerNote ? `<p class="muted" style="margin-top:8px"><strong>${liveRace.lastPlayerNote}</strong></p>` : ''}
             ${splitHtml}
           </div>
           ${myLiveBanner}
-        <div class="card">
+          <div class="card">
             <div class="card-title"><span>Trenutni poredak (${sortedSoFar.length}/${liveRace.starters.length})</span></div>
             <table><thead><tr><th>#</th><th>Bib</th><th>Skijaš</th><th class="num">Vrijeme / Zaost.</th></tr></thead>
-            <tbody>${sortedSoFar.slice(0, 35).map((r, i) => `
-              <tr class="${r.isPlayer ? 'me-row' : ''}">
-                <td>${r.dnf ? 'DNF' : (i + 1) + '.'}</td>
-                <td>${liveRace.run === 2 ? r.r2Bib : r.bib}</td>
-                <td>${bibIcon(r.id)}${r.flag} ${r.name}</td>
-                <td class="num">${r.dnf ? 'DNF' : (leader && r.totalTime !== leader.totalTime ? '+' + (r.totalTime - leader.totalTime).toFixed(2) : (() => { const m = Math.floor(r.totalTime / 60), s = (r.totalTime % 60).toFixed(2).padStart(5, '0'); return m > 0 ? m + ':' + s : s; })())}</td>
-              </tr>`).join('')}</tbody></table>
+            <tbody>${sortedSoFar.slice(0, 35).map((r, i) => `<tr class="${r.isPlayer ? 'me-row' : ''}"><td>${r.dnf ? 'DNF' : (i + 1) + '.'}</td><td>${liveRace.run === 2 ? r.r2Bib : r.bib}</td><td>${bibIcon(r.id)}${r.flag} ${r.name}</td><td class="num">${r.dnf ? 'DNF' : (leader && r.totalTime !== leader.totalTime ? '+' + (r.totalTime - leader.totalTime).toFixed(2) : formatRaceTime(r.totalTime))}</td></tr>`).join('')}</tbody></table>
           </div>`;
       }
 
-      const next = getNextRace();
-      const lastRace = state.lastRaceId ? state.calendar.find(r => r.id === state.lastRaceId) : null;
-      const btnHtml = state.pendingCalendarSetup
-        ? `<button class="btn btn-success" onclick="proceedToNextSeasonCalendar()">📅 Dalje u novu sezonu</button>`
-        : !next
-        ? `<button class="btn btn-success" onclick="finishSeasonAndShowStandings()">🎉 Završi sezonu</button>`
-        : `<button class="btn" onclick="startLiveRace()">⛷️ Otvori utrku: ${next.venue} (${next.disc})</button>`;
-
-      if (!lastRace || !lastRace.results) {
-        return `<div class="card">${btnHtml}</div><div class="card"><p class="muted">Pritisni gumb iznad za ulazak na startnu listu prve utrke!</p></div>`;
-      }
-
-      const meRes = lastRace.results.rows.find(r => r.isPlayer);
-      const { yellowId, redId } = getLeaderIds(lastRace.disc);
-      const bibIcon = id => (id === redId ? '🔴 ' : '') + (id === yellowId ? '🟡 ' : '');
+      const next = getNextRace(), lastRace = state.lastRaceId ? state.calendar.find(r => r.id === state.lastRaceId) : null;
+      const btnHtml = state.pendingCalendarSetup ? `<button class="btn btn-success" onclick="proceedToNextSeasonCalendar()">📅 Dalje u novu sezonu</button>` : !next ? `<button class="btn btn-success" onclick="finishSeasonAndShowStandings()">🎉 Završi sezonu</button>` : `<button class="btn" onclick="startLiveRace()">⛷️ Otvori utrku: ${next.venue} (${next.disc})</button>`;
+      if (!lastRace || !lastRace.results) return `<div class="card">${btnHtml}</div><div class="card"><p class="muted">Pritisni gumb iznad za ulazak na startnu listu prve utrke!</p></div>`;
+      const meRes = lastRace.results.rows.find(r => r.isPlayer), { yellowId, redId } = getLeaderIds(lastRace.disc), bibIcon = id => (id === redId ? '🔴 ' : '') + (id === yellowId ? '🟡 ' : '');
       return `
         <div class="card">${btnHtml}</div>
         ${meRes ? `<div class="me-banner">⛷️ Bib #${meRes.bib} • ${bibIcon(meRes.id)}${meRes.flag} ${meRes.name} • ${meRes.dnq ? `DNQ (${meRes.rank}. mj.)` : meRes.dnf ? 'DNF' : meRes.rank + '. mj.'} • ${meRes.gap}${meRes.pts > 0 ? ` • +${meRes.pts} bod.` : ''}</div>` : ''}
@@ -2297,18 +1686,10 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
 
     function renderStandingsTab() {
       const discsNow = getActiveDiscsForYear(state.seasonYear);
-      const cats = [
-        { id: 'overall', label: '🏆 Ukupno' },
-        ...discsNow.map(d => ({ id: d, label: d })),
-        ...discsNow.map(d => ({ id: 'wcsl_' + d, label: 'WCSL ' + d }))
-      ];
-      const list = buildStandingsList(ui.standingsSub);
-      const isWcsl = ui.standingsSub.startsWith('wcsl_');
-      const rawDisc = isWcsl ? ui.standingsSub.replace('wcsl_', '') : ui.standingsSub;
+      const cats = [{ id: 'overall', label: '🏆 Ukupno' }, ...discsNow.map(d => ({ id: d, label: d })), ...discsNow.map(d => ({ id: 'wcsl_' + d, label: 'WCSL ' + d }))];
+      const list = buildStandingsList(ui.standingsSub), isWcsl = ui.standingsSub.startsWith('wcsl_'), rawDisc = isWcsl ? ui.standingsSub.replace('wcsl_', '') : ui.standingsSub;
       const labelTxt = rawDisc === 'overall' ? 'Ukupno' : (isWcsl ? 'WCSL ' + rawDisc : DISC_NAMES[rawDisc]);
-      const meIdx = list.findIndex(x => x.isPlayer);
-      const meInfo = meIdx !== -1 ? list[meIdx] : null;
-
+      const meIdx = list.findIndex(x => x.isPlayer), meInfo = meIdx !== -1 ? list[meIdx] : null;
       return `
         ${state.pendingCalendarSetup ? `<div class="card"><button class="btn btn-success" onclick="proceedToNextSeasonCalendar()">📅 Dalje u novu sezonu (Kalendar)</button></div>` : ''}
         <div class="sub-tabs">${cats.map(c => `<button class="sub-tab ${ui.standingsSub === c.id ? 'active' : ''}" onclick="setStandingsSub('${c.id}')">${c.label}</button>`).join('')}</div>
@@ -2321,8 +1702,7 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
     }
 
     function renderCalendarTab() {
-      const anyDone = state.calendar.some(r => r.done);
-      const nextIdx = state.calendar.findIndex(r => !r.done);
+      const anyDone = state.calendar.some(r => r.done), nextIdx = state.calendar.findIndex(r => !r.done);
       const seasonBest = { SL: null, GS: null, SG: null, DH: null, AC: null };
       state.calendar.forEach(r => {
         if (!r.done || !r.results) return;
@@ -2330,22 +1710,17 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
         if (!me || me.dnf || !me.rank) return;
         if (!seasonBest[r.disc] || me.rank <= seasonBest[r.disc].rank) seasonBest[r.disc] = { rank: me.rank, venue: r.venue.replace(' (Finale)', '') };
       });
-
       return `
         <div class="card">
           <div class="card-title"><span>📅 Kalendar ${getSeasonLabel(state.seasonYear)}</span></div>
-          ${!state.retired ? `<div class="muted" style="font-weight:700;margin-bottom:5px">🏅 Najbolji plasman ove sezone:</div>
-          <div class="pb-grid">${ALL_DISCS.map(d => `<div class="pb-box"><span>${d}</span><strong>${seasonBest[d] ? seasonBest[d].rank + '. mj.' : '—'}</strong><span style="font-size:9px">${seasonBest[d] ? seasonBest[d].venue : ''}</span></div>`).join('')}</div>` : ''}
+          ${!state.retired ? `<div class="muted" style="font-weight:700;margin-bottom:5px">🏅 Najbolji plasman ove sezone:</div><div class="pb-grid">${ALL_DISCS.map(d => `<div class="pb-box"><span>${d}</span><strong>${seasonBest[d] ? seasonBest[d].rank + '. mj.' : '—'}</strong><span style="font-size:9px">${seasonBest[d] ? seasonBest[d].venue : ''}</span></div>`).join('')}</div>` : ''}
           ${!anyDone ? `<button class="btn btn-warning" style="margin-bottom:8px" onclick="openEditCalendarModal()">✏️ Ručno uredi kalendar</button><button class="btn btn-success" onclick="setMainTab('race')">🏁 Kreni u sezonu</button>` : `<p class="muted">Sezona je u tijeku.</p>`}
         </div>
         <div class="card">
           ${state.calendar.map((r, idx) => {
             const myRow = r.done && r.results ? r.results.rows.find(x => x.isPlayer) : null;
             const resTxt = myRow ? (myRow.dnf ? 'DNF' : `${myRow.rank}. mj.`) : '';
-            return `<div class="cal-item ${r.done ? 'done' : ''} ${idx === nextIdx ? 'next' : ''}">
-              <span>${r.done ? '✅' : idx === nextIdx ? '▶️' : '⏳'} <strong>${idx + 1}.</strong> ${r.flag} ${r.venue} ${r.major ? `<span class="badge badge-${r.major.toLowerCase()}">${r.major}</span>` : ''}</span>
-              <span>${resTxt ? `<span class="cal-rank-tag">${resTxt}</span>` : ''}<span class="badge">${r.disc}</span></span>
-            </div>`;
+            return `<div class="cal-item ${r.done ? 'done' : ''} ${idx === nextIdx ? 'next' : ''}"><span>${r.done ? '✅' : idx === nextIdx ? '▶️' : '⏳'} <strong>${idx + 1}.</strong> ${r.flag} ${r.venue} ${r.major ? `<span class="badge badge-${r.major.toLowerCase()}">${r.major}</span>` : ''}</span><span>${resTxt ? `<span class="cal-rank-tag">${resTxt}</span>` : ''}<span class="badge">${r.disc}</span></span></div>`;
           }).join('')}
         </div>`;
     }
@@ -2365,36 +1740,4 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
   </script>
 </body>
-<script>
-  (function () {
-    const flagRegex = /[\u{1F1E6}-\u{1F1FF}]{2}/gu;
-    function toFlagImg(emoji) {
-      const code = [...emoji]
-        .map(c => String.fromCharCode(c.codePointAt(0) - 0x1F1E6 + 97))
-        .join('');
-      return `<img src="https://flagcdn.com/20x15/${code}.png" alt="${code.toUpperCase()}" style="width:18px;height:13px;vertical-align:-2px;border-radius:2px;margin-right:3px;box-shadow:0 0 1px rgba(0,0,0,.5)">`;
-    }
-    function replaceFlags(root) {
-      if (!root) return;
-      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
-      const nodes = [];
-      let n;
-      while ((n = walker.nextNode())) {
-        if (n.parentElement && ['SCRIPT', 'STYLE', 'TEXTAREA', 'OPTION'].includes(n.parentElement.tagName)) continue;
-        if (flagRegex.test(n.nodeValue)) {
-          flagRegex.lastIndex = 0;
-          nodes.push(n);
-        }
-      }
-      nodes.forEach(node => {
-        const span = document.createElement('span');
-        span.innerHTML = node.nodeValue.replace(flagRegex, m => toFlagImg(m));
-        node.replaceWith(span);
-      });
-}
-  })();
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js');
-  }
-</script>
 </html>
