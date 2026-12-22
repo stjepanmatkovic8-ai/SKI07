@@ -2178,7 +2178,9 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
             })()
           : '';
 
-        if (liveRace.run1Finished) {
+        if (liveRace.raceFinished) {
+          controls = `<button class="btn" onclick="liveRace=null;render();">➡️ Sljedeća utrka</button>`;
+        } else if (liveRace.run1Finished) {
           const btnTxt = race.disc === 'AC' ? '🏁 Pokreni 2. vožnju (Slalom)' : '🏁 Pokreni 2. vožnju (Top 30 obrnuto)';
           controls = `<button class="btn btn-success" onclick="startRun2()">${btnTxt}</button>`;
         } else if (isMyTurn) {
