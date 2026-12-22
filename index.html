@@ -1110,14 +1110,20 @@
       };
     }
 
-    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+        function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('localStorage je pun, spremanje preskočeno:', e);
+      }
+    }
     function loadState() {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         try { state = JSON.parse(raw); return; } catch (e) {}
       }
-      state = createInitialState('Marko Novak', RANDOM_NAMES[0], { SL: 68, GS: 66, SG: 62, DH: 61, AC: 65 });
-      saveState();
+      state = createInitialState('', RANDOM_NAMES[0], { SL: 68, GS: 66, SG: 62, DH: 61, AC: 65 });
+      setTimeout(() => { openNewCareerModal(); }, 0);
     }
     function resetGame() {
       if (!confirm('Resetirati cijelu igru i krenuti ispočetka?')) return;
