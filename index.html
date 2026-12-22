@@ -8,10 +8,10 @@
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
-      --bg: #0b1120;
-      --card: #131c31;
-      --card-2: #192540;
-      --border: #263554;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #243247;
+      --border: #334155;
       --text: #f1f5f9;
       --muted: #94a3b8;
       --primary: #3b82f6;
@@ -286,6 +286,15 @@
     .hof-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
 
     .wiki-p { font-size: 13px; line-height: 1.55; margin-bottom: 10px; }
+    .wiki-h {
+      font-size: 13px;
+      font-weight: 800;
+      color: #60a5fa;
+      margin: 14px 0 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+    }
+    body.light .wiki-h { color: #1d4ed8; }
 
     .cal-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 6px; border-bottom: 1px solid rgba(148, 163, 184, 0.12); font-size: 13px; gap: 8px; }
     .cal-item.done { opacity: 0.72; }
@@ -456,7 +465,7 @@
       };
     }
 
-    // --- IndexedDB spremanje (stotine MB umjesto 5 MB limita u localStorage) ---
+    // --- IndexedDB spremanje ---
     function openSaveDB() {
       return new Promise((resolve, reject) => {
         const req = indexedDB.open(IDB_NAME, 1);
@@ -886,7 +895,9 @@
           wcsl: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
           seasonWins: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
           wins: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
-          podiums: { p1: 0, p2: 0, p3: 0 }, racesStarts: 0, seasonStarts: 0,
+          podiums: { p1: 0, p2: 0, p3: 0 },
+          podiumsByDisc: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
+          racesStarts: 0, seasonStarts: 0,
           careerBest: { SL: null, GS: null, SG: null, DH: null, AC: null },
           firstPointsDone: false, firstWinInfo: null, firstPodiumInfo: null,
           globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
@@ -1075,6 +1086,8 @@
                 state.player.firstPodiumInfo = `${race.venue} (${disc}, ${state.seasonYear + 1}. — ${res.rank}. mj.)`;
                 addDiaryEntry(`Prvo postolje u karijeri (${race.venue} — ${disc}, ${res.rank}. mj.)!`);
               }
+              if (!state.player.podiumsByDisc) state.player.podiumsByDisc = { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 };
+              state.player.podiumsByDisc[disc] = (state.player.podiumsByDisc[disc] || 0) + 1;
               if (res.rank === 1) {
                 state.player.podiums.p1 += 1; state.player.wins[disc] = (state.player.wins[disc] || 0) + 1;
                 state.player.seasonWins.overall += 1; state.player.seasonWins[disc] = (state.player.seasonWins[disc] || 0) + 1;
@@ -1492,64 +1505,92 @@
 
     function renderWikiView() {
       const p = state.player;
+      const sp = getSponsorObj(p.sponsor);
       const totW = ALL_DISCS.reduce((a, d) => a + (p.wins[d] || 0), 0);
       const totPod = (p.podiums.p1 || 0) + (p.podiums.p2 || 0) + (p.podiums.p3 || 0);
-      const winPct = p.racesStarts > 0 ? ((totW / p.racesStarts) * 100).toFixed(1) : '0.0';
-      const podPct = p.racesStarts > 0 ? ((totPod / p.racesStarts) * 100).toFixed(1) : '0.0';
+      const activeYears = `2007. – ${state.retired ? state.seasonYear + '.' : 'danas'}`;
+
       const techAvg = ((p.SL || 60) + (p.GS || 60)) / 2;
       const speedAvg = ((p.SG || 60) + (p.DH || 60)) / 2;
-      const specialty = Math.abs(techAvg - speedAvg) < 5 ? 'All-rounder' : (techAvg > speedAvg ? 'Tehničar (SL, GS)' : 'Brzinac (DH, SG)');
-      const smallGlobesList = ALL_DISCS.filter(d => (p.globes?.[d] || 0) > 0).map(d => `${d}: <strong>${p.globes[d]}×</strong>`).join(' · ');
-      const activeYears = `2007. – ${state.retired ? state.seasonYear + '.' : 'danas'}`;
+      const specialty = Math.abs(techAvg - speedAvg) < 5
+        ? 'all-rounder skijaš'
+        : (techAvg > speedAvg ? 'specijalist za tehničke discipline (slalom i veleslalom)' : 'specijalist za brze discipline (spust i superveleslalom)');
+
+      const globeTexts = [];
+      if (p.globes.overall > 0) globeTexts.push(`${p.globes.overall}× Veliki kristalni globus (${(p.globeYears.overall || []).join(', ')})`);
+      ALL_DISCS.forEach(d => {
+        if ((p.globes[d] || 0) > 0) globeTexts.push(`${p.globes[d]}× Mali globus u disciplini ${DISC_NAMES[d]} (${(p.globeYears[d] || []).join(', ')})`);
+      });
+
+      const zoiTotal = (p.zoi.g || 0) + (p.zoi.s || 0) + (p.zoi.b || 0);
+      const spTotal = (p.sp.g || 0) + (p.sp.s || 0) + (p.sp.b || 0);
       const history = Array.isArray(p.seasonHistory) ? p.seasonHistory : [];
-      let bestSeason = null;
-      history.forEach(s => { if (!bestSeason || (s.overallPts || 0) > (bestSeason.overallPts || 0)) bestSeason = s; });
+      const diary = Array.isArray(p.diary) ? p.diary : [];
+      const majorHist = Array.isArray(p.majorHistory) ? p.majorHistory : [];
+      const globeTrophies = Array.isArray(p.globeTrophies) ? p.globeTrophies : [];
+      const zoiMedals = (p.majorMedals || []).filter(m => m.type === 'ZOI');
+      const spMedals = (p.majorMedals || []).filter(m => m.type === 'SP');
 
       return `
         <div class="card">
-          <div class="card-title"><span>📖 Wikipedia — ${p.name}</span><span class="badge">${activeYears}</span></div>
-          <p class="wiki-p">
-            <strong>${p.name}</strong> (${p.flag} ${p.countryName}) je ${state.retired ? 'bivši ' : ''}alpski skijaš koji se natječe u Svjetskom kupu.
-            U dosadašnjoj karijeri ostvario je <strong>${totW} pobjeda</strong> (${winPct}%) i <strong>${totPod} postolja</strong> (${podPct}%) u <strong>${p.racesStarts}</strong> nastupa.${state.retired ? ` Aktivnu karijeru završio je u dobi od <strong>${state.retiredAge || p.age} godina</strong>.` : ''}
-          </p>
-          <div style="border:1px solid var(--border);border-radius:10px;padding:12px;margin:12px 0;background:rgba(255,255,255,0.03)">
-            <div style="text-align:center;font-weight:800;font-size:15px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border)">${p.flag} ${p.name}</div>
-            <table style="width:100%;font-size:13px;border-collapse:collapse">
-              <tbody>
-                <tr><td class="muted" style="padding:3px 0">Država</td><td class="num"><strong>${p.flag} ${p.countryName}</strong></td></tr>
-                <tr><td class="muted" style="padding:3px 0">Aktivne godine</td><td class="num">${activeYears}</td></tr>
-                <tr><td class="muted" style="padding:3px 0">Specijalnost</td><td class="num">${specialty}</td></tr>
-                <tr><td class="muted" style="padding:3px 0">Nastupi</td><td class="num">${p.racesStarts}</td></tr>
-                <tr><td class="muted" style="padding:3px 0">Pobjede</td><td class="num"><strong>${totW}</strong> (${winPct}%)</td></tr>
-                <tr><td class="muted" style="padding:3px 0">Postolja</td><td class="num"><strong>${totPod}</strong> (🥇${p.podiums.p1 || 0} 🥈${p.podiums.p2 || 0} 🥉${p.podiums.p3 || 0})</td></tr>
-                <tr><td class="muted" style="padding:3px 0">Veliki globus</td><td class="num"><strong>${p.globes.overall || 0}×</strong></td></tr>
-                <tr><td class="muted" style="padding:3px 0">Mali globusi</td><td class="num">${smallGlobesList || '—'}</td></tr>
-                <tr><td class="muted" style="padding:3px 0">ZOI medalje</td><td class="num">🥇${p.zoi?.g || 0} 🥈${p.zoi?.s || 0} 🥉${p.zoi?.b || 0}</td></tr>
-                <tr><td class="muted" style="padding:3px 0">SP medalje</td><td class="num">🥇${p.sp?.g || 0} 🥈${p.sp?.s || 0} 🥉${p.sp?.b || 0}</td></tr>
-              </tbody>
-            </table>
+          <div class="card-title">
+            <span>📖 Wikipedia — ${p.name}</span>
+            <span class="badge">${activeYears}</span>
           </div>
-          <div style="font-weight:700;margin:12px 0 6px">🏆 Pobjede po disciplinama</div>
-          <table style="width:100%;font-size:13px;text-align:center">
-            <thead><tr><th>Uk.</th><th>SL</th><th>GS</th><th>SG</th><th>DH</th><th>AC</th></tr></thead>
-            <tbody><tr><td><strong>${totW}</strong></td><td>${p.wins.SL || 0}</td><td>${p.wins.GS || 0}</td><td>${p.wins.SG || 0}</td><td>${p.wins.DH || 0}</td><td>${p.wins.AC || 0}</td></tr></tbody>
-          </table>
-          ${bestSeason ? `
-            <div style="font-weight:700;margin:14px 0 6px">⭐ Rekordi i prekretnice</div>
-            <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.6">
-              <li><strong>Najbolja sezona (bodovi):</strong> ${bestSeason.overallPts} bod. (${bestSeason.season})</li>
-              <li><strong>Ukupno osvojenih bodova:</strong> ${history.reduce((a, s) => a + (s.overallPts || 0), 0)}</li>
-              <li><strong>Najveći broj pobjeda u sezoni:</strong> ${Math.max(0, ...history.map(s => s.wins || 0))}</li>
-            </ul>` : ''}
-          <div style="font-weight:700;margin:14px 0 6px">📅 Kronologija sezona</div>
-          ${history.length === 0 ? `<div class="muted" style="font-size:13px">Sezonska kronologija upisuje se po završetku svake sezone.</div>` : `
-            <table style="width:100%;font-size:12px">
-              <thead><tr><th>Sezona</th><th class="num">Uk.</th><th class="num">Bod.</th><th class="num">Pobj.</th></tr></thead>
-              <tbody>${history.map(s => `<tr><td>${s.season}</td><td class="num">${s.overallRank || '—'}</td><td class="num"><strong>${s.overallPts ?? 0}</strong></td><td class="num">${s.wins ?? 0}</td></tr>`).join('')}</tbody>
-            </table>`}
-          <div style="font-weight:700;margin:14px 0 6px">📜 Dnevnik karijere</div>
-          ${(p.diary && p.diary.length) ? `<div style="font-size:13px;line-height:1.6">${p.diary.map(item => `<div><strong>${item.season} (${item.age} god.):</strong> ${item.text}</div>`).join('')}</div>` : `<div class="muted" style="font-size:13px">Još nema zabilježenih događaja.</div>`}
-        </div>`;
+
+          <p class="wiki-p">
+            <strong>${p.name}</strong> (${p.flag} ${p.countryName}, ${state.retired ? `umirovljen sa ${state.retiredAge || p.age} god.` : `${p.age} god.`}) ${state.retired ? 'bivši je ' : 'profesionalni je '}alpski skijaš koji se natječe u FIS Svjetskom kupu (${activeYears}). Po skijaškom profilu ističe se kao ${specialty}${sp ? `, a tijekom karijere nastupa na opremi proizvođača <strong>${sp.name}</strong>` : ''}.
+          </p>
+          <p class="wiki-p">
+            U Svjetskom kupu ostvario je ukupno <strong>${totW} pobjeda</strong> i <strong>${totPod} pobjedničkih postolja</strong> u <strong>${p.racesStarts}</strong> nastupa.${p.firstPodiumInfo ? ` Prvo pobjedničko postolje zabilježio je na utrci <strong>${p.firstPodiumInfo}</strong>.` : ''}${p.firstWinInfo ? ` Prvu pobjedu karijere proslavio je na utrci <strong>${p.firstWinInfo}</strong>.` : ''}${globeTexts.length ? ` U riznici trofeja posjeduje: <strong>${globeTexts.join('; ')}</strong>.` : ''} Na velikim natjecanjima osvojio je ukupno <strong>${zoiTotal}</strong> olimpijskih medalja (🥇${p.zoi.g} 🥈${p.zoi.s} 🥉${p.zoi.b}) te <strong>${spTotal}</strong> medalja sa Svjetskih prvenstava (🥇${p.sp.g} 🥈${p.sp.s} 🥉${p.sp.b}).
+          </p>
+
+          <div class="wiki-h">📊 Sažetak karijere</div>
+          <div class="summary-grid">
+            <div class="summary-box">
+              <div class="s-label">Pobjede u SK (${totW})</div>
+              <div class="s-val" style="font-size:13px;line-height:1.45">${ALL_DISCS.map(d => `${d}:${p.wins[d] || 0}`).join(' • ')}</div>
+            </div>
+            <div class="summary-box">
+              <div class="s-label">Postolja (${totPod}) / Globusi</div>
+              <div class="s-val" style="font-size:13px;line-height:1.45">
+                🥇${p.podiums.p1 || 0} 🥈${p.podiums.p2 || 0} 🥉${p.podiums.p3 || 0} • 🔮${p.globes.overall || 0} / 💎${ALL_DISCS.reduce((a, d) => a + (p.globes[d] || 0), 0)}<br>
+                <span class="muted" style="font-size:11px;font-weight:700">${ALL_DISCS.map(d => `${d}:${(p.podiumsByDisc && p.podiumsByDisc[d]) || 0}`).join(' • ')}</span>
+              </div>
+            </div>
+            <div class="summary-box">
+              <div class="s-label">ZOI medalje</div>
+              <div class="s-val" style="font-size:14px">🥇 ${p.zoi.g || 0} &nbsp;🥈 ${p.zoi.s || 0} &nbsp;🥉 ${p.zoi.b || 0}</div>
+            </div>
+            <div class="summary-box">
+              <div class="s-label">SP medalje</div>
+              <div class="s-val" style="font-size:14px">🥇 ${p.sp.g || 0} &nbsp;🥈 ${p.sp.s || 0} &nbsp;🥉 ${p.sp.b || 0}</div>
+            </div>
+          </div>
+
+          <div class="pb-grid">
+            ${ALL_DISCS.map(d => `<div class="pb-box"><span>Best SK ${d}</span><strong>${p.careerBest[d] ? p.careerBest[d] + '.' : '—'}</strong></div>`).join('')}
+          </div>
+
+          <div class="wiki-h">🏆 Vitrina — Svjetski kup (Globusi)</div>
+          ${globeTrophies.length ? `<table><thead><tr><th>Trofej</th><th>Godina</th><th class="num">Disciplina</th></tr></thead><tbody>${globeTrophies.map(g => `<tr><td><strong>${g.trophy}</strong></td><td>${g.year}.</td><td class="num">${g.disc}</td></tr>`).join('')}</tbody></table>` : `<div class="muted">Još nema osvojenih kristalnih globusa.</div>`}
+
+          <div class="wiki-h">🏅 Vitrina — Zimske olimpijske igre (ZOI)</div>
+          ${zoiMedals.length ? `<table><thead><tr><th>Medalja</th><th>Godina</th><th>Domaćin</th><th class="num">Disciplina</th></tr></thead><tbody>${zoiMedals.map(m => `<tr><td><strong>${m.medal}</strong></td><td>${m.year}.</td><td>${m.host}</td><td class="num">${m.disc}</td></tr>`).join('')}</tbody></table>` : `<div class="muted">Još nema olimpijskih medalja.</div>`}
+
+          <div class="wiki-h">🌍 Vitrina — Svjetsko prvenstvo (SP)</div>
+          ${spMedals.length ? `<table><thead><tr><th>Medalja</th><th>Godina</th><th>Domaćin</th><th class="num">Disciplina</th></tr></thead><tbody>${spMedals.map(m => `<tr><td><strong>${m.medal}</strong></td><td>${m.year}.</td><td>${m.host}</td><td class="num">${m.disc}</td></tr>`).join('')}</tbody></table>` : `<div class="muted">Još nema medalja sa Svjetskih prvenstava.</div>`}
+
+          <div class="wiki-h">📒 Dnevnik karijere (Prijelomni trenutci)</div>
+          ${diary.length ? `<table><thead><tr><th>Dob / Sezona</th><th>Postignuće</th></tr></thead><tbody>${diary.map(item => `<tr><td style="white-space:nowrap"><strong>${item.age} god.</strong><br><span class="muted">(${item.season})</span></td><td>${item.text}</td></tr>`).join('')}</tbody></table>` : `<div class="muted">Još nema zabilježenih prijelomnih trenutaka.</div>`}
+
+          <div class="wiki-h">🌍 Svi nastupi na ZOI i SP</div>
+          ${majorHist.length ? `<table><thead><tr><th>God.</th><th>Natjecanje</th><th>Disc</th><th class="num">Plasman</th></tr></thead><tbody>${majorHist.map(m => `<tr><td>${m.year}</td><td><span class="badge badge-${m.type.toLowerCase()}">${m.type}</span> ${m.host}</td><td>${m.disc}</td><td class="num"><strong>${m.rank}</strong></td></tr>`).join('')}</tbody></table>` : `<div class="muted">Još nema nastupa na ZOI ili SP.</div>`}
+
+          <div class="wiki-h">📅 Kronologija po sezonama</div>
+          ${history.length ? `<table><thead><tr><th>Sezona</th><th>Ukupno</th><th class="center">Pob.</th><th>Discipline / Trofeji</th></tr></thead><tbody>${history.map(s => `<tr><td style="white-space:nowrap"><strong>${s.season}</strong><br><span class="muted">${s.age} god.</span></td><td style="white-space:nowrap"><strong>${s.overallRank}</strong><br><span class="muted">${s.overallPts} bod.</span></td><td class="center"><strong>${s.wins}</strong></td><td>${s.discRanks}${s.trophies && s.trophies !== '—' ? `<br><span style="color:#fbbf24;font-weight:700">🏆 ${s.trophies}</span>` : ''}</td></tr>`).join('')}</tbody></table>` : `<div class="muted">Sezonska kronologija upisuje se po završetku svake sezone.</div>`}
+        </div>
+      `;
     }
 
     function renderHofView() {
@@ -1720,7 +1761,11 @@
           ${state.calendar.map((r, idx) => {
             const myRow = r.done && r.results ? r.results.rows.find(x => x.isPlayer) : null;
             const resTxt = myRow ? (myRow.dnf ? 'DNF' : `${myRow.rank}. mj.`) : '';
-            return `<div class="cal-item ${r.done ? 'done' : ''} ${idx === nextIdx ? 'next' : ''}"><span>${r.done ? '✅' : idx === nextIdx ? '▶️' : '⏳'} <strong>${idx + 1}.</strong> ${r.flag} ${r.venue} ${r.major ? `<span class="badge badge-${r.major.toLowerCase()}">${r.major}</span>` : ''}</span><span>${resTxt ? `<span class="cal-rank-tag">${resTxt}</span>` : ''}<span class="badge">${r.disc}</span></span></div>`;
+            const willRace = !r.done && !state.retired && canPlayerEnterRace(r);
+            return `<div class="cal-item ${r.done ? 'done' : ''} ${idx === nextIdx ? 'next' : ''}">
+              <span>${r.done ? '✅' : idx === nextIdx ? '▶️' : '⏳'} <strong>${idx + 1}.</strong> ${r.flag} ${r.venue} ${r.major ? `<span class="badge badge-${r.major.toLowerCase()}">${r.major}</span>` : ''}</span>
+              <span>${resTxt ? `<span class="cal-rank-tag">${resTxt}</span>` : (willRace ? `<span style="font-size:11px;font-weight:800;color:#60a5fa;margin-right:6px">VOZIŠ</span>` : '')}<span class="badge">${r.disc}</span></span>
+            </div>`;
           }).join('')}
         </div>`;
     }
