@@ -1466,21 +1466,24 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
       render();
     }
 
-    function simUntilPlayer() {
-      if (!liveRace) return;
+        window.onerror = function(msg, url, line) {
+      alert("GREŠKA: " + msg + "\nRedak: " + line);
+    };
+
+    function stepLiveSkier(tactic = 'normal') {
+      if (!liveRace || liveRace.raceFinished) return;
       const race = state.calendar.find(r => r.id === liveRace.raceId);
-      while (liveRace.currentIdx < liveRace.starters.length) {
-        const s = liveRace.starters[liveRace.currentIdx];
-        if (s.isPlayer) break;
-        const res = simOneSkierRun(s, race.disc, liveRace.run, 'normal');
-        const targetArr = liveRace.run === 1 ? liveRace.doneRun1 : liveRace.doneRun2;
-        if (liveRace.run === 1) targetArr.push({ ...s, dnf: res.dnf, r1Time: res.time, totalTime: res.time, splits: res.splits });
-        else targetArr.push({ ...s, dnf: res.dnf, r2Time: res.time, totalTime: res.dnf ? null : s.r1Time + res.time, splits: res.splits });
-        liveRace.currentIdx += 1;
+      const s = liveRace.starters[liveRace.currentIdx];
+      if (!s) return;
+
+      const res = simOneSkierRun(s, race.disc, liveRace.run, s.isPlayer ? tactic : 'normal');
+      const targetArr = liveRace.run === 1 ? liveRace.doneRun1 : liveRace.doneRun2;
+
+      if (liveRace.run === 1) {
+        targetArr.push({ ...s, dnf: res.dnf, r1Time: res.time, totalTime: res.time, splits: res.splits });
+      } else {
+        targetArr.push({ ...s, dnf: res.dnf, r2Time: res.time, totalTime: res.dnf ? null : s.r1Time + res.time, splits: res.splits });
       }
-      checkLivePhaseTransition(race);
-      render();
-    }
 
     function simToEndOfRun() {
       if (!liveRace) return;
