@@ -2209,7 +2209,7 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
           <div class="card">
             <div class="card-title">
               <span>${race.flag} ${race.venue} — <span class="badge">${DISC_NAMES[race.disc]}</span></span>
-              <span class="badge badge-era">${liveRace.twoRun ? `${liveRace.run}. vožnja` : '1 vožnja'}</span>
+              <span class="badge badge-era">${liveRace.raceIndex + 1}/${state.calendar.length} • ${liveRace.twoRun ? `${liveRace.run}. vožnja` : '1 vožnja'}</span>
             </div>
             ${controls}
             ${liveRace.lastPlayerNote ? `<p class="muted" style="margin-top:8px"><strong>${liveRace.lastPlayerNote}</strong></p>` : ''}
