@@ -1513,6 +1513,21 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
       render();
     }
 
+        function simToEndOfRun() {
+      if (!liveRace) return;
+      const race = state.calendar.find(r => r.id === liveRace.raceId);
+      while (liveRace.currentIdx < liveRace.starters.length) {
+        const s = liveRace.starters[liveRace.currentIdx];
+        const res = simOneSkierRun(s, race.disc, liveRace.run, 'normal');
+        const targetArr = liveRace.run === 1 ? liveRace.doneRun1 : liveRace.doneRun2;
+        if (liveRace.run === 1) targetArr.push({ ...s, dnf: res.dnf, r1Time: res.time, totalTime: res.time, splits: res.splits });
+        else targetArr.push({ ...s, dnf: res.dnf, r2Time: res.time, totalTime: res.dnf ? null : s.r1Time + res.time, splits: res.splits });
+        liveRace.currentIdx += 1;
+      }
+      checkLivePhaseTransition(race);
+      render();
+    }
+
     function startRun2() {
       if (!liveRace || !liveRace.run1Finished) return;
       const top30 = liveRace.doneRun1
@@ -1528,6 +1543,7 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
       liveRace.lastPlayerNote = null;
       render();
     }
+
 
         function checkLivePhaseTransition(race) {
       if (!liveRace || liveRace.currentIdx < liveRace.starters.length) return;
