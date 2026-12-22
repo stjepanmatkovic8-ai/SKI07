@@ -1497,11 +1497,12 @@ function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
       render();
     }
 
-    function simToEndOfRun() {
+        function simUntilPlayer() {
       if (!liveRace) return;
       const race = state.calendar.find(r => r.id === liveRace.raceId);
       while (liveRace.currentIdx < liveRace.starters.length) {
         const s = liveRace.starters[liveRace.currentIdx];
+        if (s.isPlayer) break;
         const res = simOneSkierRun(s, race.disc, liveRace.run, 'normal');
         const targetArr = liveRace.run === 1 ? liveRace.doneRun1 : liveRace.doneRun2;
         if (liveRace.run === 1) targetArr.push({ ...s, dnf: res.dnf, r1Time: res.time, totalTime: res.time, splits: res.splits });
