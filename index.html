@@ -1112,17 +1112,15 @@
           } else {
             if (res.pts > 0) { riv.pts.overall += res.pts; riv.pts[disc] += res.pts; }
             if (!res.dnf && res.rank === 1) { riv.wins[disc] = (riv.wins[disc] || 0) + 1; riv.seasonWins.overall += 1; riv.seasonWins[disc] = (riv.seasonWins[disc] || 0) + 1; }
+           }
         }
-        }
-      }
       });
-      
+
       race.done = true;
       race.results = { startersCount: finalRows.length, rows: finalRows };
       state.lastRaceId = race.id;
       saveState();
     }
-
     function startLiveRace() {
       let idx = state.calendar.findIndex(r => !r.done);
       while (idx !== -1 && !state.retired && !canPlayerEnterRace(state.calendar[idx])) {
