@@ -1140,8 +1140,8 @@
       document.querySelectorAll('.nav-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
       render();
     }
-    function setCareerSub(sub) { const el = document.querySelector('.sub-tabs'); if (el) ui.subTabScroll = el.scrollLeft; ui.careerSub = sub; render(); }
-    function setStandingsSub(sub) { const el = document.querySelector('.sub-tabs'); if (el) ui.subTabScroll = el.scrollLeft; ui.standingsSub = sub; render(); }
+    function setCareerSub(sub) { const el = document.querySelector('.sub-tabs'); if (el) ui.subTabScroll = el.scrollLeft; ui.careerSub = sub; render(); const n = document.querySelector('.sub-tabs'); if (n && typeof ui.subTabScroll === 'number') n.scrollLeft = ui.subTabScroll; }
+    function setStandingsSub(sub) { const el = document.querySelector('.sub-tabs'); if (el) ui.subTabScroll = el.scrollLeft; ui.standingsSub = sub; render(); const n = document.querySelector('.sub-tabs'); if (n && typeof ui.subTabScroll === 'number') n.scrollLeft = ui.subTabScroll; }
     function setHofCat(cat) { ui.hofCat = cat; render(); }
 
     function spendTrainingPoint(disc) {
