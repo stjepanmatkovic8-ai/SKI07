@@ -1088,16 +1088,17 @@
               }
               if (!state.player.podiumsByDisc) state.player.podiumsByDisc = { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 };
               state.player.podiumsByDisc[disc] = (state.player.podiumsByDisc[disc] || 0) + 1;
+              if (!state.player.podiumList) state.player.podiumList = [];
+              state.player.podiumList.unshift({ year: state.seasonYear + 1, venue: race.venue, flag: race.flag, disc, rank: res.rank });
               if (res.rank === 1) {
                 state.player.podiums.p1 += 1; state.player.wins[disc] = (state.player.wins[disc] || 0) + 1;
                 state.player.seasonWins.overall += 1; state.player.seasonWins[disc] = (state.player.seasonWins[disc] || 0) + 1;
+                if (!state.player.winList) state.player.winList = [];
+                state.player.winList.unshift({ year: state.seasonYear + 1, venue: race.venue, flag: race.flag, disc });
                 if (!state.player.firstWinInfo) {
                   state.player.firstWinInfo = `${race.venue} (${disc}, ${state.seasonYear + 1}.)`;
                   addDiaryEntry(`🏆 Prva pobjeda u Svjetskom kupu (${race.venue} — ${disc})!`);
                 }
-              } else if (res.rank === 2) state.player.podiums.p2 += 1;
-              else state.player.podiums.p3 += 1;
-            }
           }
         } else {
           const riv = state.rivals.find(r => r.id === res.id);
