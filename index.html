@@ -1017,16 +1017,16 @@
       return assignFisBibs(starters, disc);
     }
 
-    function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
+      function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
       const baseTime = disc === 'DH' ? 112.0 : disc === 'SG' ? 78.0 : (disc === 'AC' ? (runNum === 1 ? 82.0 : 52.0) : (disc === 'GS' ? 71.0 : 54.0));
       let tacTime = 0, tacDnf = 0;
-      if (tactic === 'risk') { tacTime = -0.52; tacDnf = 0.045; }
-      else if (tactic === 'safe') { tacTime = +0.42; tacDnf = -0.04; }
+      if (tactic === 'risk') { tacTime = -0.75; tacDnf = 0.045; }
+      else if (tactic === 'safe') { tacTime = +0.60; tacDnf = -0.04; }
       const totalDnf = Math.max(0.01, Math.min(0.14, (skier.dnfChance * 0.65) + tacDnf + (skier.bib > 30 ? 0.008 : 0)));
       if (Math.random() < totalDnf) return { dnf: true, time: null, dnfSector: 1 + Math.floor(Math.random() * 3), splits: null };
-      const bibPenalty = Math.min(0.6, (skier.bib - 1) * 0.006);
-      const skillGap = (96 - skier.rating) * (isTwoRunDisc(disc) ? 0.075 : 0.13);
-      const swing = (Math.random() - 0.48) * (isTwoRunDisc(disc) ? 0.95 : 1.55);
+      const bibPenalty = Math.min(1.1, (skier.bib - 1) * 0.015);
+      const skillGap = (96 - skier.rating) * (isTwoRunDisc(disc) ? 0.14 : 0.22);
+      const swing = (Math.random() - 0.48) * (isTwoRunDisc(disc) ? 1.8 : 2.6);
       const total = baseTime + Math.max(-0.5, skillGap + bibPenalty + swing + tacTime);
       return { dnf: false, time: total, splits: [total * 0.32 + (Math.random() - 0.5) * 0.18, total * 0.65 + (Math.random() - 0.5) * 0.22, total * 0.86 + (Math.random() - 0.5) * 0.14, total] };
     }
