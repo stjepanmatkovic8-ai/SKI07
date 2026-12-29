@@ -301,6 +301,14 @@
     .cal-item.next { background: rgba(59, 130, 246, 0.14); border-radius: 8px; padding: 8px; font-weight: 700; }
     .cal-rank-tag { font-size: 11px; font-weight: 800; color: #34d399; margin-right: 5px; }
     body.light .cal-rank-tag { color: #059669; }
+    .cal-rank-1 { color: #fbbf24; }
+    body.light .cal-rank-1 { color: #b45309; }
+    .cal-rank-2 { color: #cbd5e1; }
+    body.light .cal-rank-2 { color: #475569; }
+    .cal-rank-3 { color: #fb923c; }
+    body.light .cal-rank-3 { color: #c2410c; }
+    .cal-rank-dnf { color: #f87171; }
+    body.light .cal-rank-dnf { color: #dc2626; }
 
     .modal-backdrop {
       position: fixed;
@@ -541,7 +549,7 @@
       { code: 'GB', name: 'Velika Britanija', flag: '🇬🇧', first: ['Jack','Oliver','Harry','Charlie','George','James','Alfie','Leo','Finley'], last: ['Smith','Jones','Taylor','Brown','Williams','Wilson','Davies','Evans','Wright'] },
       { code: 'CZ', name: 'Češka', flag: '🇨🇿', first: ['Jan','Tomáš','Jakub','Martin','Lukáš','Ondřej','Filip','Marek','Adam'], last: ['Novák','Svoboda','Novotný','Dvořák','Černý','Procházka','Kučera','Veselý'] },
       { code: 'SK', name: 'Slovačka', flag: '🇸🇰', first: ['Jakub','Matej','Martin','Michal','Lukáš','Tomáš','Patrik','Adam','Filip'], last: ['Kováč','Varga','Tóth','Nagy','Baláž','Molnár','Lukáč','Kollár'] },
-      { code: 'PL', name: 'Poljska', flag: '🇵🇱', first: ['Piotr','Krzysztof','Tomasz','Paweł','Michał','Marcin','Jakub','Adam','Kamil'], last: ['Nowak','Kowalski','Wiśniewski','Wójcik','Kowalczyk','Kamiński','Lewandowski'] },
+      { code: 'PL', name: 'Poljska', flag: '🇵🇱', first: ['Piotr','Krzysztof','Tomasz','Paweł','Michał','Marcin','Jakub','Adam','Kamil'], last: ['Nowak','Kowalski','Wiśniewska','Wójcik','Kowalczyk','Kamiński','Lewandowski'] },
       { code: 'BG', name: 'Bugarska', flag: '🇧🇬', first: ['Georgi','Ivan','Dimitar','Nikolay','Aleksandar','Petar','Viktor','Kamen'], last: ['Ivanov','Georgiev','Dimitrov','Petrov','Nikolov','Hristov','Stoyanov'] },
       { code: 'ES', name: 'Španjolska', flag: '🇪🇸', first: ['Carlos','Alejandro','Javier','David','Daniel','Pablo','Sergio','Adrián','Hugo'], last: ['García','Martínez','López','Sánchez','González','Pérez','Rodríguez','Fernández'] },
       { code: 'AD', name: 'Andora', flag: '🇦🇩', first: ['Marc','Joan','Eric','Oriol','Pol','Alex','Arnau','Biel','Roger'], last: ['Vila','Casal','Font','Serra','Soler','Puig','Riera','Martí'] },
@@ -608,7 +616,6 @@
       2025: { venue: 'Sun Valley', flag: '🇺🇸' },
       2026: { venue: 'Kvitfjell/Hafjell', flag: '🇳🇴' }
     };
-
     const HISTORICAL_DB = [
       { name: 'Bode Miller', flag: '🇺🇸', d: 1997, p: 2008, r: 2015, SL: 86, GS: 90, SG: 92, DH: 92, AC: 94, wins: { SL: 5, GS: 8, SG: 4, DH: 5, AC: 4 }, globes: { overall: 1, SL: 0, GS: 1, SG: 2, DH: 0, AC: 1 }, zoi: { g: 0, s: 2, b: 1 }, sp: { g: 4, s: 1, b: 0 } },
       { name: 'Benjamin Raich', flag: '🇦🇹', d: 1998, p: 2008, r: 2015, SL: 93, GS: 93, SG: 82, DH: 68, AC: 91, wins: { SL: 12, GS: 11, SG: 1, DH: 0, AC: 4 }, globes: { overall: 1, SL: 3, GS: 2, SG: 0, DH: 0, AC: 1 }, zoi: { g: 2, s: 0, b: 2 }, sp: { g: 3, s: 5, b: 1 } },
@@ -739,9 +746,8 @@
     ];
 
     let state = null;
-    let ui = { mainTab: 'career', careerSub: 'overview', standingsSub: 'overall', hofCat: 'wins_all', theme: localStorage.getItem('fis_theme') || 'dark', subTabScroll: 0 };
+    let ui = { mainTab: 'career', careerSub: 'overview', standingsSub: 'overall', hofCat: 'wins_all', theme: localStorage.getItem('fis_theme') || 'dark', subTabScroll: 0, skiersSort: 'name' };
     let liveRace = null;
-
     function getSponsorObj(id) { return SPONSORS.find(s => s.id === id) || null; }
     function getEffectiveStat(skier, disc, isPlayer = false) {
       let base = skier[disc] || 60;
@@ -908,7 +914,6 @@
         rivals, retiredRivals: [], calendar: buildEraCalendar(START_YEAR), lastRaceId: null
       };
     }
-
     function toggleTheme() { ui.theme = ui.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('fis_theme', ui.theme); applyTheme(); }
     function applyTheme() {
       if (ui.theme === 'light') { document.body.classList.add('light'); document.getElementById('themeBtn').textContent = '🌙 Dark'; }
@@ -1017,7 +1022,7 @@
       return assignFisBibs(starters, disc);
     }
 
-      function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
+    function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
       const baseTime = disc === 'DH' ? 112.0 : disc === 'SG' ? 78.0 : (disc === 'AC' ? (runNum === 1 ? 82.0 : 52.0) : (disc === 'GS' ? 71.0 : 54.0));
       let tacTime = 0, tacDnf = 0;
       if (tactic === 'risk') { tacTime = -0.75; tacDnf = 0.045; }
@@ -1085,7 +1090,7 @@
               if (!state.player.firstPodiumInfo) {
                 state.player.firstPodiumInfo = `${race.venue} (${disc}, ${state.seasonYear + 1}. — ${res.rank}. mj.)`;
                 addDiaryEntry(`Prvo postolje u karijeri (${race.venue} — ${disc}, ${res.rank}. mj.)!`);
-}
+              }
               if (!state.player.podiumsByDisc) state.player.podiumsByDisc = { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 };
               state.player.podiumsByDisc[disc] = (state.player.podiumsByDisc[disc] || 0) + 1;
               if (!state.player.podiumList) state.player.podiumList = [];
@@ -1147,7 +1152,8 @@
       state.lastRaceId = race.id;
       saveState();
     }
-      function startLiveRace() {
+
+    function startLiveRace() {
       let idx = state.calendar.findIndex(r => !r.done);
       while (idx !== -1 && !state.retired && !canPlayerEnterRace(state.calendar[idx])) {
         const r = state.calendar[idx];
@@ -1328,7 +1334,7 @@
         state.player.age += 1;
         const calcTP = avg => (avg < 70 ? 6 : avg < 75 ? 5 : avg < 80 ? 4 : avg < 85 ? 3 : avg < 90 ? 2 : 1);
         const pAvg = Math.round(ALL_DISCS.reduce((a, d) => a + (state.player[d] || 60), 0) / ALL_DISCS.length);
-      if (state.player.age < 30) state.player.trainingPts += (state.player.seasonStarts >= 5 ? calcTP(pAvg) : 0);
+        if (state.player.age < 30) state.player.trainingPts += (state.player.seasonStarts >= 5 ? calcTP(pAvg) : 0);
         else {
           const drop = state.player.age <= 32 ? 3 : (state.player.age <= 34 ? 4 : (state.player.age <= 36 ? 6 : 8));
           for (let i = 0; i < drop; i++) {
@@ -1613,7 +1619,7 @@
             ${ALL_DISCS.map(d => `<div class="pb-box"><span>Best SK ${d}</span><strong>${p.careerBest[d] ? p.careerBest[d] + '.' : '—'}</strong></div>`).join('')}
           </div>
 
-         <div class="wiki-h">⚔️ Najveći rivali karijere (Top 5)</div>
+          <div class="wiki-h">⚔️ Najveći rivali karijere (Top 5)</div>
           ${(() => {
             const topRiv = Object.values(p.rivalsStats || {}).sort((a, b) => b.score - a.score || b.meetings - a.meetings).slice(0, 5);
             if (!topRiv.length) return `<div class="muted">Još nema dovoljno zajedničkih Top 10 plasmana.</div>`;
@@ -1638,6 +1644,7 @@
 
           <div class="wiki-h">🌍 Svi nastupi na ZOI i SP</div>
           ${majorHist.length ? `<table><thead><tr><th>God.</th><th>Natjecanje</th><th>Disc</th><th class="num">Plasman</th></tr></thead><tbody>${majorHist.map(m => `<tr><td>${m.year}</td><td><span class="badge badge-${m.type.toLowerCase()}">${m.type}</span> ${m.host}</td><td>${m.disc}</td><td class="num"><strong>${m.rank}</strong></td></tr>`).join('')}</tbody></table>` : `<div class="muted">Još nema nastupa na ZOI ili SP.</div>`}
+
           <div class="wiki-h">🏆 Pobjede u Svjetskom kupu (${(p.winList || []).length})</div>
           ${(p.winList && p.winList.length)
             ? p.winList.map(w => `<div style="font-size:13px;padding:4px 0;border-bottom:1px solid rgba(148,163,184,0.12)"><strong>${w.year}.</strong> ${w.flag} ${w.venue} — <span class="badge">${DISC_NAMES[w.disc] || w.disc}</span></div>`).join('')
@@ -1713,17 +1720,40 @@
         </div>`;
     }
 
+    function setSkiersSort(col) {
+      ui.skiersSort = col;
+      render();
+    }
+
     function renderAllSkiersView() {
+      const sortKey = ui.skiersSort || 'name';
       const rows = [{ id: 'player', ...state.player, isPlayer: true }, ...state.rivals.filter(r => !r.retired)];
+      rows.sort((a, b) => {
+        if (sortKey === 'name') return a.name.localeCompare(b.name, 'hr');
+        if (sortKey === 'age') return a.age - b.age;
+        return (b[sortKey] || 0) - (a[sortKey] || 0);
+      });
+      const sortOpts = [
+        { id: 'name', label: 'A–Ž' },
+        { id: 'age', label: 'God.' },
+        { id: 'SL', label: 'SL' },
+        { id: 'GS', label: 'GS' },
+        { id: 'SG', label: 'SG' },
+        { id: 'DH', label: 'DH' },
+        { id: 'AC', label: 'AC' }
+      ];
       return `
         <div class="card">
           <div class="card-title"><span>🎿 Aktivni skijaši (${rows.length})</span></div>
+          <div class="hof-grid" style="margin-bottom:8px">
+            ${sortOpts.map(o => `<button class="hof-btn ${sortKey === o.id ? 'active' : ''}" onclick="setSkiersSort('${o.id}')">${o.label}</button>`).join('')}
+          </div>
           <table><thead><tr><th>Skijaš</th><th class="center">God</th><th class="center">SL</th><th class="center">GS</th><th class="center">SG</th><th class="center">DH</th><th class="center">AC</th></tr></thead>
           <tbody>${rows.map(s => `<tr class="clickable-row ${s.isPlayer ? 'me-row' : ''}" onclick="openSkierProfile('${s.id.replace(/'/g, "\\'")}')"><td>${s.flag} ${s.name}</td><td class="center">${s.age}</td><td class="center">${s.SL}</td><td class="center">${s.GS}</td><td class="center">${s.SG}</td><td class="center">${s.DH}</td><td class="center">${s.AC}</td></tr>`).join('')}</tbody></table>
         </div>`;
     }
 
-      function renderRaceTab() {
+    function renderRaceTab() {
       if (liveRace) {
         const race = state.calendar.find(r => r.id === liveRace.raceId);
         const curSkier = liveRace.starters[liveRace.currentIdx];
@@ -1807,7 +1837,7 @@
         </div>`;
     }
 
-   function renderCalendarTab() {
+    function renderCalendarTab() {
       const anyDone = state.calendar.some(r => r.done), nextIdx = state.calendar.findIndex(r => !r.done);
       const seasonBest = { SL: null, GS: null, SG: null, DH: null, AC: null };
       state.calendar.forEach(r => {
@@ -1819,12 +1849,19 @@
 
       const renderCalRow = (r, idx) => {
         const myRow = r.done && r.results ? r.results.rows.find(x => x.isPlayer) : null;
-        const resTxt = myRow ? (myRow.dnf ? 'DNF' : `${myRow.rank}. mj.`) : '';
+        let resHtml = '';
+        if (myRow) {
+          if (myRow.dnf) resHtml = `<span class="cal-rank-tag cal-rank-dnf">DNF</span>`;
+          else if (myRow.rank === 1) resHtml = `<span class="cal-rank-tag cal-rank-1">1. mj.</span>`;
+          else if (myRow.rank === 2) resHtml = `<span class="cal-rank-tag cal-rank-2">2. mj.</span>`;
+          else if (myRow.rank === 3) resHtml = `<span class="cal-rank-tag cal-rank-3">3. mj.</span>`;
+          else resHtml = `<span class="cal-rank-tag">${myRow.rank}. mj.</span>`;
+        }
         const willRace = !r.done && !state.retired && canPlayerEnterRace(r);
         const icon = r.done ? '' : (idx === nextIdx ? '▶️ ' : '⏳ ');
         return `<div class="cal-item ${r.done ? 'done' : ''} ${idx === nextIdx ? 'next' : ''}">
           <span>${icon}<strong>${idx + 1}.</strong> ${r.flag} ${r.venue} ${r.major ? `<span class="badge badge-${r.major.toLowerCase()}">${r.major}</span>` : ''}</span>
-          <span>${resTxt ? `<span class="cal-rank-tag">${resTxt}</span>` : (willRace ? `<span style="font-size:11px;font-weight:800;color:#60a5fa;margin-right:6px">VOZIŠ</span>` : '')}<span class="badge">${r.disc}</span></span>
+          <span>${resHtml || (willRace ? `<span style="font-size:11px;font-weight:800;color:#60a5fa;margin-right:6px">VOZIŠ</span>` : '')}<span class="badge">${r.disc}</span></span>
         </div>`;
       };
 
@@ -1846,10 +1883,12 @@
           <div class="card-title"><span>🎿 Moje utrke (${myRaces.length})</span></div>
           ${myRaces.length ? myRaces.map(({ r, idx }) => renderCalRow(r, idx)).join('') : `<p class="muted">Nema utrka u tvojim aktivnim disciplinama.</p>`}
         </div>` : ''}
-        <div class="card">
-          <div class="card-title"><span>🌍 Sve utrke sezone (${state.calendar.length})</span></div>
-          ${state.calendar.map((r, idx) => renderCalRow(r, idx)).join('')}
-        </div>`;
+        <details class="card">
+          <summary class="card-title" style="cursor:pointer;margin-bottom:0"><span>🌍 Sve utrke sezone (${state.calendar.length})</span><span class="muted">Klikni za prikaz</span></summary>
+          <div style="margin-top:10px">
+            ${state.calendar.map((r, idx) => renderCalRow(r, idx)).join('')}
+          </div>
+        </details>`;
     }
 
     function render() {
